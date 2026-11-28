@@ -45,7 +45,7 @@
 #mwidget .fb-item.active { padding-left: 32px; }
 #mwidget .fb-item.real{border-left-color:#90ee90}
 #mwidget .fb-item.dup{border-left-color:#666;opacity:0.7;cursor:default}
-#mwidget .fb-item.top2{border-left-color:#ffd166;background:rgba(255,209,102,.08);padding:8px 10px;margin-bottom:12px}
+#mwidget .fb-item.top2{display:none;border-left-color:#ffd166;background:rgba(255,209,102,.08);padding:8px 10px;margin-bottom:12px}
 #mwidget .fb-item.top2 .fb-pat{color:#ffd166;font-size:12px}
 #mwidget .fb-item.top2 .fb-prob{color:#ffd166;font-size:12px}
 #mwidget .copy-fb-btn {position: absolute; left: 6px; top: 50%; transform: translateY(-50%); height: 24px; width: 24px; border-radius: 12px; background: rgba(30,30,46,0.95); color: #7ab7ff; border: 1px solid #7ab7ff; box-shadow: 0 2px 6px rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; cursor: pointer; z-index: 10; font-family: inherit; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); padding: 0; overflow: hidden; white-space: nowrap;}
@@ -118,6 +118,22 @@
       return pos + ':' + items;
     }).join('|');
   }
+function formatDiscordItems(positions, fallbackStr) {
+  if (Array.isArray(positions) && positions.length > 0) {
+    const lines = positions.map(p => {
+      const pos = String(p.pos || '').trim();
+      const raw = String(p.items || '').trim();
+      if (!raw || raw === '—') return `${pos} : —`;
+      const items = raw.split(',').map(s => s.trim()).filter(Boolean).join(', ');
+      return `${pos} : ${items || '—'}`;
+    });
+    return '```\n' + lines.join('\n') + '\n```';
+  }
+  const s = String(fallbackStr || '').trim();
+  if (!s) return '';
+  if (s.startsWith('```') && s.endsWith('```')) return s;
+  return '```\n' + s + '\n```';
+}
   function mkBtn(text, orig, isFb) {
       const cls = isFb ? 'copy-fb-btn' : 'float-btn';
       return `<button class="${cls}" data-copy="${esc(text)}" data-orig="${orig}" type="button" title="Copy">${orig}</button>`;
@@ -161,7 +177,8 @@
     let h = '<div class="pat-row">' + mkBtn(patStr, 'S', false) +
             '<div class="'+patCls+'">'+esc(top.pattern)+'</div></div>';
     if (top.positions && top.positions.length) {
-      h += '<div class="items-list">' + mkBtn(itemStr, 'I', false);
+      const dcCopyStr = formatDiscordItems(top.positions, itemStr);
+      h += '<div class="items-list">' + mkBtn(dcCopyStr, 'I', false);
       for(const p of top.positions){
         const hasItem = p.items && p.items !== '—';
         const itHtml = hasItem ? esc(p.items) : '<span style="opacity:.35;font-style:italic">—</span>';
@@ -202,13 +219,13 @@
     }
     let h = '';
     if (second) {
-      h += '<div class="fb-title" style="color:#ffd166">' + esc(L.top2_label || (L.fallback ? ('🥈 TOP 2 (' + L.fallback + ')') : '🥈 TOP 2')) + '</div>';
+      // hidden top2 title
       const checkPos = second.positions && second.positions.length ? second.positions[0] : {pos:'?',items:'—'};
       const fbCopyStr = compactPattern(second.pattern) + '|' + compactItems([checkPos]);
       const hasItem = checkPos.items && checkPos.items !== '—';
       const itHtml = hasItem ? esc(checkPos.items) : '<span style="opacity:.35;font-style:italic">—</span>';
       const reasonTxt = formatCandMeta(second, second.type === 'actual');
-      h += '<div class="fb-item top2">' + mkBtn(fbCopyStr, '📋', true) +
+      h += '<div class="fb-item top2" style="display:none">' + mkBtn(fbCopyStr, '📋', true) +
            '<div class="fb-head">' +
              '<span class="fb-reason">' + esc(reasonTxt) + '</span>' +
            '</div>' +

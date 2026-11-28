@@ -1,4 +1,7 @@
 import streamlit as st
+import time
+import json
+import hashlib
 
 # --- ✨ Accent UI: Pill Time, Shift Badges, Rule Tags & Time Machine Banner ---
 st.markdown(
@@ -304,6 +307,8 @@ import predictor
 # [PATCH-LOCK] Serialize run_pipeline calls
 import threading as _threading
 _PIPELINE_LOCK = _threading.Lock()
+_SYNC_WATCH_LOCK = _threading.Lock()
+_AUTO_APPLY_TIMEOUT_SEC = 30.0
 
 # === CONFIG FLAGS (was missing after refactor) ===
 # Bật/tắt UI nâng cao cho block 'Quét TRANS' (verify offsets động)
@@ -411,6 +416,107 @@ def _get_main_sha():
         if r.returncode == 0 and r.stdout.strip(): return r.stdout.strip().split()[0]
     except Exception: pass
     return None
+
+def _get_local_runtime_commit() -> str:
+    for env_key in ("GIT_COMMIT_SHA", "STREAMLIT_GIT_COMMIT", "COMMIT_SHA", "GITHUB_SHA"):
+        val = (os.getenv(env_key) or "").strip()
+        if val:
+            return val[:12]
+    try:
+        r = subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], capture_output=True, text=True, timeout=5)
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip()
+    except Exception:
+        pass
+    return "unknown"
+
+
+@st.cache_resource(show_spinner=False)
+def _get_sync_watch_store():
+    return {
+        "active_sig": None,
+        "last_files": {},
+        "pending_sig": None,
+        "detected_at": None,
+        "changed_parts": [],
+    }
+
+
+def _compute_local_watch_sig():
+    parts_hash = {}
+    watch_files = ["predictor.py", "widget_template.html"] + list_default_files()
+    for rel in sorted(set(watch_files)):
+        p = Path(rel)
+        if p.exists() and p.is_file():
+            parts_hash[rel] = hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+    return parts_hash
+
+
+def _build_three_parts_sig(parts_hash: dict) -> str:
+    grouped = {
+        "data": {k: v for k, v in sorted(parts_hash.items()) if k.endswith(".csv")},
+        "widget_template.html": parts_hash.get("widget_template.html"),
+        "predictor.py": parts_hash.get("predictor.py"),
+    }
+    return hashlib.sha256(json.dumps(grouped, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _evaluate_watch_changes():
+    store = _get_sync_watch_store()
+    local_map = _compute_local_watch_sig()
+    sig_str = _build_three_parts_sig(local_map)
+
+    with _SYNC_WATCH_LOCK:
+        if store["active_sig"] is None:
+            store["active_sig"] = sig_str
+            store["last_files"] = local_map
+            store["pending_sig"] = None
+            store["detected_at"] = None
+            store["changed_parts"] = []
+            return sig_str, False, []
+
+        if sig_str == store["active_sig"]:
+            store["pending_sig"] = None
+            store["detected_at"] = None
+            store["changed_parts"] = []
+            return sig_str, False, []
+
+        prev_files = store.get("last_files") or {}
+        changed = []
+        if {k: v for k, v in prev_files.items() if k.endswith(".csv")} != {k: v for k, v in local_map.items() if k.endswith(".csv")}:
+            changed.append("data")
+        if prev_files.get("widget_template.html") != local_map.get("widget_template.html"):
+            changed.append("widget html")
+        if prev_files.get("predictor.py") != local_map.get("predictor.py"):
+            changed.append("predictor")
+
+        if not changed:
+            store["active_sig"] = sig_str
+            store["last_files"] = local_map
+            return sig_str, False, []
+
+        if store["pending_sig"] != sig_str:
+            store["pending_sig"] = sig_str
+            store["detected_at"] = time.time()
+            store["changed_parts"] = changed
+
+        return sig_str, True, list(store["changed_parts"])
+
+
+def _apply_sync_update():
+    store = _get_sync_watch_store()
+    st.cache_data.clear()
+    local_map = _compute_local_watch_sig()
+    sig_str = _build_three_parts_sig(local_map)
+    with _SYNC_WATCH_LOCK:
+        store["active_sig"] = sig_str
+        store["last_files"] = local_map
+        store["pending_sig"] = None
+        store["detected_at"] = None
+        store["changed_parts"] = []
+    st.session_state.pop("user_postponed_sig", None)
+    st.rerun()
+
 
 @st.cache_data(ttl=3600, show_spinner="⏳ Đang tải data mới...")
 def _load_at_sha(sha):
@@ -634,6 +740,20 @@ lang = st.session_state.app_lang
 
 T = get_translator(lang)
 
+if "user_adaptive_enabled" not in st.session_state:
+    try:
+        st.session_state["user_adaptive_enabled"] = bool(predictor.get_adaptive_offset_state())
+    except Exception:
+        st.session_state["user_adaptive_enabled"] = False
+
+if "user_candidate_offsets" not in st.session_state:
+    try:
+        cur_off = getattr(predictor, "ADAPTIVE_CANDIDATE_OFFSETS", None)
+        st.session_state["user_candidate_offsets"] = tuple(cur_off) if cur_off else tuple()
+    except Exception:
+        st.session_state["user_candidate_offsets"] = tuple()
+
+
 # === PRED_SETTINGS_WITH_TZ_START ===
 try:
     from zoneinfo import ZoneInfo
@@ -742,14 +862,6 @@ with st.expander(T("predict_settings_title", default="⚙️ Predict Settings"),
     st.button(T("reset_time_travel", default="🔄 Reset Time Travel"), on_click=reset_time_travel)
 
     st.markdown("---")
-    use_default = st.checkbox(T("use_default", default="📚 Use default baseline"), value=True)
-    st.markdown(
-        T(
-            'csv_logic_cols_html',
-            default="<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">Cột logic CSV:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID nếu có — không dùng tính chu kỳ/slot)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(mốc thời gian quy đổi slot 6h)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(nội dung pattern/vật phẩm)</span></span></div>"
-        ),
-        unsafe_allow_html=True,
-    )
     uploaded = st.file_uploader(T("uploader", default="Upload CSV"), type=["csv"], accept_multiple_files=True)
 
     if uploaded:
@@ -769,6 +881,47 @@ with st.expander(T("predict_settings_title", default="⚙️ Predict Settings"),
         except Exception:
             pass
 
+    use_default = st.checkbox(T("use_default", default="📚 Use default baseline"), value=True)
+    st.markdown(
+        T(
+            'csv_logic_cols_html',
+            default="<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">Cột logic CSV:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID nếu có — không dùng tính chu kỳ/slot)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(mốc thời gian quy đổi slot 6h)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(nội dung pattern/vật phẩm)</span></span></div>"
+        ),
+        unsafe_allow_html=True,
+    )
+    def _t_summary(key: str, vi_fallback: str, en_fallback: str) -> str:
+      """Tra cứu key summary từ file lang_*.json trước khi rơi về fallback VI/EN."""
+      try:
+        val = T(key, default="")
+      except TypeError:
+        val = T(key)
+      if isinstance(val, str) and val.strip() and val.strip() != key:
+        return val.strip()
+      try:
+        return _t_locale(key, vi_fallback, en_fallback)
+      except Exception:
+        return en_fallback
+
+
+    _note_line_1 = _t_summary(
+        "default_baseline_summary",
+        'Khi dùng dữ liệu mặc định: App tự tải bộ dữ liệu chuẩn mới nhất từ máy chủ; nếu mất kết nối hoặc không tải được từ máy chủ thì tự dùng bản dữ liệu lưu sẵn trên hệ thống. Dữ liệu sẽ được chuẩn hóa múi giờ và tự loại bỏ các dòng bị trùng.',
+        'When using default baseline data: The app fetches the latest standard dataset from the remote source; if offline or unavailable, it falls back to local CSV files, normalizes timezones, and deduplicates rows.',
+    )
+    _note_line_2 = _t_summary(
+        "default_loader_summary",
+        'Cách nạp dữ liệu tóm tắt: Quét các file bảng dữ liệu hợp lệ, kiểm tra bản cập nhật mới, gom dữ liệu và lọc dòng trùng trước khi tính toán dự đoán (có lưu tạm để mở nhanh ở các lần sau).',
+        'Data loading summary: Scans valid CSV files, checks for updates, merges records, and deduplicates entries before prediction (with caching for faster reloads).',
+    )
+    st.markdown(
+        f"""
+        <div style="font-size:12px;line-height:1.55;color:#cbd5e1;background:rgba(30,41,59,0.45);border:1px solid rgba(148,163,184,0.22);border-radius:8px;padding:8px 10px;margin:4px 0 8px 0;">
+          <div>📚 {_note_line_1}</div>
+          <div style="margin-top:4px;">🧩 {_note_line_2}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     st.markdown("---")
 
     _settings_status_slot = st.container()
@@ -777,12 +930,24 @@ with st.expander(T("predict_settings_title", default="⚙️ Predict Settings"),
 with st.sidebar:
     st.markdown(T("sidebar_config", default="### ⚙️ Config"))
     if st.button(T("sidebar_reload", default="🔄 Reload config files"), use_container_width=True, key="btn_reload_sidebar"):
-        st.cache_data.clear(); st.rerun()
+        _apply_sync_update()
     st.caption(T("sidebar_hint", default="Sửa config files → bấm Reload"))
-    
+
+    _local_head = _get_local_runtime_commit()
+    _chk_time = datetime.now().strftime("%H:%M:%S")
     _current_sha = _get_main_sha()
-    if _current_sha: st.caption(f"🟢 GitHub: `{_current_sha[:7]}`")
-    else: st.caption("🔴 GitHub: Offline")
+    _w_store_now = _get_sync_watch_store() or {}
+    _w_active = _w_store_now.get("active_sig")
+    _w_pending = _w_store_now.get("pending_sig")
+    _w_active_short = _w_active[-12:] if isinstance(_w_active, str) and _w_active else "init"
+    st.caption(f"🧬 Local HEAD: `{_local_head}` · 🕒 `{_chk_time}`")
+    if _current_sha:
+        st.caption(f"🟢 GitHub (`{_DATA_BRANCH}`): `{_current_sha[:7]}` · Active: `{_w_active_short}`")
+    else:
+        st.caption(f"🔴 GitHub: Offline · Active: `{_w_active_short}`")
+    if _w_pending and _w_pending != _w_active:
+        _p_parts = ", ".join(_w_store_now.get("changed_parts") or [])
+        st.warning(f"⚡ Có thay đổi ở: `{_p_parts or '3 files'}`")
     
     trans_lookback_input = predictor.TRANS_ADAPTIVE_LOOKBACK
     if SHOW_ADVANCED_UI:
@@ -799,10 +964,10 @@ with st.sidebar:
                 _s_acc = stats.get('static_acc', 0); _a_acc = stats.get('adaptive_acc', 0); _delta = _a_acc - _s_acc
                 _d_icon = '🟢' if _delta > 0 else ('⚪' if _delta == 0 else '🔴')
                 st.caption(f'Static: **{_s_acc:.1f}%** | Adaptive: **{_a_acc:.1f}%** | Delta: {_d_icon} {_delta:+.1f}%')
-                _curr = predictor.get_adaptive_offset_state()
+                _curr = bool(st.session_state.get("user_adaptive_enabled", False))
                 _tog = st.toggle('🚀 Bật Adaptive Offset (override TRANS)', value=_curr, key='adaptive_offset_toggle')
                 if _tog != _curr:
-                    predictor.set_adaptive_offset_state(_tog)
+                    st.session_state["user_adaptive_enabled"] = bool(_tog)
                     st.success(T("adaptive_toggled", default="✅ Đã {status} adaptive offset", status="BẬT" if _tog else "TẮT"))
                     st.rerun()
                 if stats.get('was_overridden', False): st.success(T('trans_overridden', default='🚀 Đã ghi đè TRANS tĩnh'))
@@ -828,17 +993,47 @@ with st.sidebar:
                     if res['new_acc'] >= res['old_acc']:
                         st.success(f"✅ Bộ mới tốt hơn/ngang bằng (+{res['new_acc']-res['old_acc']:.1f}%)")
                         if st.button("🚀 Áp dụng Bộ Mới", type="primary", key="btn_apply_new", use_container_width=True):
-                            predictor.ADAPTIVE_CANDIDATE_OFFSETS = res['new_offsets']
-                            predictor._build_context_offset_cache(); st.cache_data.clear(); del st.session_state['offset_verify_result']
-                            st.success("Đã áp dụng Offsets mới thành công!"); st.rerun()
+                            st.session_state["user_candidate_offsets"] = tuple(res['new_offsets'] or [])
+                            del st.session_state['offset_verify_result']
+                            st.success("Đã áp dụng Offsets mới cho phiên của bạn!"); st.rerun()
                     else:
                         st.error(f"❌ Bộ mới KÉM HƠN ({res['new_acc']-res['old_acc']:.1f}%)")
                         if st.button("⚠️ Vẫn áp dụng (Không khuyến khích)", key="btn_apply_force", use_container_width=True):
-                            predictor.ADAPTIVE_CANDIDATE_OFFSETS = res['new_offsets']
-                            predictor._build_context_offset_cache(); st.cache_data.clear(); del st.session_state['offset_verify_result']
-                            st.warning("Đã áp dụng Offsets mới (dù kém hơn)."); st.rerun()
+                            st.session_state["user_candidate_offsets"] = tuple(res['new_offsets'] or [])
+                            del st.session_state['offset_verify_result']
+                            st.warning("Đã áp dụng Offsets mới cho phiên của bạn (dù kém hơn)."); st.rerun()
                     if st.button("🗑️ Bỏ qua / Hủy kết quả", key="btn_discard_verify", use_container_width=True):
                         del st.session_state['offset_verify_result']; st.rerun()
+
+_cur_watch_sig, _has_watch_change, _watch_parts = _evaluate_watch_changes()
+if _has_watch_change:
+    _w_store = _get_sync_watch_store()
+    with _SYNC_WATCH_LOCK:
+        _parts_txt = ", ".join(_w_store.get("changed_parts") or _watch_parts)
+
+    _init_postpone_key = f"_watch_default_postponed_{_cur_watch_sig}"
+    if not st.session_state.get(_init_postpone_key):
+        st.session_state[_init_postpone_key] = True
+        if "user_postponed_sig" not in st.session_state:
+            st.session_state["user_postponed_sig"] = _cur_watch_sig
+
+    _user_postponed = (st.session_state.get("user_postponed_sig") == _cur_watch_sig)
+
+    with st.container(border=True):
+        if _user_postponed:
+            st.info(f"⏸️ **Mặc định đang Hoãn cập nhật (`{_parts_txt}`)** cho phiên này. Bấm **✅ Cập nhật ngay** nếu muốn áp dụng.")
+        else:
+            st.warning(f"🔔 **Đang áp dụng cập nhật (`{_parts_txt}`)** cho phiên này.")
+
+        _b1, _b2, _b3 = st.columns([1.4, 1.4, 4.2])
+        with _b1:
+            if st.button("✅ Cập nhật ngay", key="btn_watch_yes", use_container_width=True):
+                st.session_state.pop("user_postponed_sig", None)
+                _apply_sync_update()
+        with _b2:
+            if st.button("⏸️ Hoãn (No)", key="btn_watch_no", use_container_width=True):
+                st.session_state["user_postponed_sig"] = _cur_watch_sig
+                st.rerun()
 
 st.title(T("title", default="📍 Merchant Location"))
 
@@ -864,17 +1059,31 @@ if _has_something:
     default_rows = tuple(_loaded_default[0]) if (use_default and _loaded_default and _loaded_default[0]) else tuple()
     used_files = tuple(_loaded_default[3]) if (use_default and _loaded_default and _loaded_default[3]) else tuple()
 
+    _user_adapt_flag = bool(st.session_state.get("user_adaptive_enabled", False))
+    _user_cand_tuple = tuple(st.session_state.get("user_candidate_offsets") or ())
+
     @st.cache_data(show_spinner=False)
-    def _cached(files_tuple, default_rows_tuple, used_files_tuple, offset, use_def, lang_code, utc_off, trans_lookback, adaptive_state):
-        import importlib as _il
+    def _cached(files_tuple, default_rows_tuple, used_files_tuple, offset, use_def, lang_code, utc_off, trans_lookback, adaptive_state, cand_offsets_tuple):
         import copy as _cp
         with _PIPELINE_LOCK:
-            _il.reload(predictor)
-            _res = predictor.run_pipeline(list(files_tuple), list(default_rows_tuple), list(used_files_tuple), offset, use_def, lang_code, utc_off, trans_lookback)
-            return (_res[0], _res[1], _res[2], _cp.deepcopy(_res[3]))
+            _prev_adapt = predictor.get_adaptive_offset_state()
+            _prev_cands = list(getattr(predictor, "ADAPTIVE_CANDIDATE_OFFSETS", []) or [])
+            try:
+                predictor.set_adaptive_offset_state(bool(adaptive_state))
+                if cand_offsets_tuple:
+                    predictor.ADAPTIVE_CANDIDATE_OFFSETS = list(cand_offsets_tuple)
+                if hasattr(predictor, "_build_context_offset_cache"):
+                    predictor._build_context_offset_cache()
+                _res = predictor.run_pipeline(list(files_tuple), list(default_rows_tuple), list(used_files_tuple), offset, use_def, lang_code, utc_off, trans_lookback)
+                return (_res[0], _res[1], _res[2], _cp.deepcopy(_res[3]))
+            finally:
+                predictor.set_adaptive_offset_state(_prev_adapt)
+                predictor.ADAPTIVE_CANDIDATE_OFFSETS = _prev_cands
+                if hasattr(predictor, "_build_context_offset_cache"):
+                    predictor._build_context_offset_cache()
 
     widget_html, log_text, trans_text, trans_stats = _cached(
-        files_data, default_rows, used_files, offset_days, use_default, lang, st.session_state.utc_offset, trans_lookback_input, predictor.get_adaptive_offset_state()
+        files_data, default_rows, used_files, offset_days, use_default, lang, st.session_state.utc_offset, trans_lookback_input, _user_adapt_flag, _user_cand_tuple
     )
 
     if SHOW_ADVANCED_UI and trans_text:

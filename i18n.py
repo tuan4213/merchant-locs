@@ -96,7 +96,11 @@ def get_translator(lang):
     data = _load_lang_file(lang)
     lang_dict = data.get('ui', {})
     def T(key, default=None, **kwargs):
-        text = lang_dict.get(key)
+        text = lang_dict.get(key) if isinstance(lang_dict, dict) else None
+        if text is None and isinstance(data, dict):
+            root_val = data.get(key)
+            if isinstance(root_val, str) and root_val.strip():
+                text = root_val
         if text is None:
             text = default if default is not None else f"[{key}]"
         try:
