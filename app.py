@@ -504,8 +504,34 @@ def _evaluate_watch_changes():
 
 
 def _apply_sync_update():
+    # 1. Dọn sạch state của riêng user hiện tại (không đụng phiên của user khác)
+    user_keys_to_clear = [
+        "user_postponed_sig",
+        "user_adaptive_enabled",
+        "user_candidate_offsets",
+        "app_lang",
+        "lang",
+        "lang_other_select",
+        "utc_offset",
+        "time_travel_slider",
+        "trans_text",
+        "trans_stats",
+        "offset_verify_result",
+    ]
+    for k in user_keys_to_clear:
+        st.session_state.pop(k, None)
+    for k in list(st.session_state.keys()):
+        if str(k).startswith(("user_", "_sync_", "_watch_")):
+            st.session_state.pop(k, None)
+
+    # 2. Xóa cache_data để buộc đọc lại data/locale mới (không xóa cache_resource chung)
+    try:
+        st.cache_data.clear()
+    except Exception:
+        pass
+
+    # 3. Cập nhật watch store cho chữ ký hiện tại
     store = _get_sync_watch_store()
-    st.cache_data.clear()
     local_map = _compute_local_watch_sig()
     sig_str = _build_three_parts_sig(local_map)
     with _SYNC_WATCH_LOCK:
@@ -514,10 +540,8 @@ def _apply_sync_update():
         store["pending_sig"] = None
         store["detected_at"] = None
         store["changed_parts"] = []
-    st.session_state.pop("user_postponed_sig", None)
+
     st.rerun()
-
-
 @st.cache_data(ttl=3600, show_spinner="⏳ Đang tải data mới...")
 def _load_at_sha(sha):
     try:
