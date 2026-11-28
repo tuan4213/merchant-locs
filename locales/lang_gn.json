@@ -11,15 +11,15 @@
     "no_default": "ℹ️ Ndaipiri marandu ypy",
     "no_valid": "⚠️ Ndaipiri maranduete oĩporãva",
     "read_error": "⚠️ Javy ojehecha jave marandu: `{e}`",
-    "uploader": "Emboguejy CSV",
+    "uploader": "Ehupi CSV",
     "use_default": "📚 Ehecha marandu ypy oñepyrũva",
     "slider_label": "🕰️ Arapy rupi jeiko (ára)",
     "reset_time_travel": "🔄 Emboheko jey arapy rupi jeiko",
-    "upload_hint": "👆 Emboguejy CSV eñepyrũ haguã",
+    "upload_hint": "👆 Ehupi CSV eñepyrũ hag̃ua",
     "success": "✅ Oñemba'apo porã: {parts}",
     "failed": "❌ Ndaijojái oñemba'apo",
     "part_default": "{n} marandu ypy",
-    "part_upload": "{n} archivo ojejeruréva",
+    "part_upload": "{n} marandurenda ojehupíma",
     "gap_warning": "⚠️ **Marandu oñembotyva'erã:** Ojejuhu **{n}** slot ndaikatumiva'ekue.",
     "gap_detail_btn": "🔍 Marandu michĩva",
     "gap_list_title": "**Slot ndaikatumiva'ekue pindo guive:**",
@@ -49,9 +49,9 @@
     "csv_logic_cols_html": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">CSV logic columns:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID oĩramo — ndojepurúi cycle/slot)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(slot 6h aravo mbuejy)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(pattern/mba'e ryepy)</span></span></div>",
     "tz_milestone_guide": "Aravo & ñembojuehe (UTC{tz_str}): Kuri'ã ombokatupyry aravo; mbojuehe UTC ikatu ogueraha kuimba'eguata ára ohasa va'ekuépe térã upe rireguápe.",
     "tz_col_slot": "Pytu rembe'y",
-    "tz_col_vn": "Aravo VN (UTC{tz_str} +7)",
+    "tz_col_vn": "Aravo VN (UTC+7)",
     "tz_col_target": "Aravo UTC{tz_str} & Ñemoambue Ára",
-    "time_machine_guide": "🕰️ Aravo Mba'yru: Embojere ára hapykuévo térã tenonde gotyo ehecha hag̃ua mba'e ohasa va'ekue/oúva, eñembojuehe hag̃ua ha eñembosarái hag̃ua. Jehecha reínte; mba'ekuaarã ndojegueroviái.",
+    "time_machine_guide": "🕰️ Time Machine (Aravo jeku'e): Embojere slider tapykue térã tenonde gotyo ára rupi rehecha hag̃ua mba'ekuaarã/ja'e'ÿre ymavegua térã tenondegua, embojoja tembiasakue ha emoha'ãnga escenario. Omoambue jehecha añoite, nomboambuéi mba'ekuaarã ypykue.",
     "tz_col_merchant": "Ñemuhára",
     "tz_col_rule": "Mba'éichapa oñemombe'u",
     "tz_m_first": "Ñemuhára Peteĩha",
@@ -83,7 +83,9 @@
     "check": "Ehecha",
     "real_badge": "ETÉVA",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>¡Marandu ypy ndaipiri!</b> Tembiasakue mbojuehe. Ndaipiri marandu ko'ape "
+    "missing_data_warn": "⚠️ <b>¡Marandu ypy ndaipiri!</b> Tembiasakue mbojuehe. Ndaipiri marandu ko'ape"
   },
-  "other_languages_placeholder": "🌐 Ambue ñe'ẽnguéra"
+  "other_languages_placeholder": "🌐 Ambue ñe'ẽnguéra",
+  "default_baseline_summary": "Eiporúvo default baseline data: Pe app ogueru standard dataset pyahuvéva remote source-gui; ndaipóriramo conexión térã noĩriramo, oho jey local CSV files-pe, ombojoja time zone ha oipe'a fila ojokupytýva.",
+  "default_loader_summary": "Data loading summary: Ohesa'ỹijo CSV files oĩ porãva, ohecha update, ombojoaju record ha oipe'a mba'e ojokupytýva ja'e'ÿre mboyve (oĩ cache oñembohasy pya'eve hag̃ua)."
 }

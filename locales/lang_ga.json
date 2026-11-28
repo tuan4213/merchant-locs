@@ -15,7 +15,7 @@
     "use_default": "📚 Úsáid sonraí cúlra réamhshocraithe",
     "slider_label": "🕰️ Taisteal ama (laethanta)",
     "reset_time_travel": "🔄 Athshocraigh taisteal ama",
-    "upload_hint": "👆 Uaslódáil CSV chun tús a chur leis",
+    "upload_hint": "👆 Uaslódáil CSV chun tosú",
     "success": "✅ Próiseáilte: {parts}",
     "failed": "❌ Teip ar phróiseáil",
     "part_default": "{n} sonraí cúlra",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Míleloch sliotáin",
     "tz_col_vn": "Am VN (UTC+7)",
     "tz_col_target": "Am UTC{tz_str} & Athrú Lae",
-    "time_machine_guide": "🕰️ Meaisín Ama: Bog laethanta siar nó ar aghaidh chun sonraí/tuartha a scrúdú, stair a chur i gcomparáid, agus cásanna a insamhladh. Amharc amháin; tá sonraí gan teagmháil.",
+    "time_machine_guide": "🕰️ Time Machine (Taisteal in am): Bog an sleamhnán siar nó ar aghaidh i laethanta chun sonraí/réamhaisnéisí an ama atá thart nó an ama atá le teacht a fheiceáil, stair a chur i gcomparáid agus cásanna a insamhladh. Ní athraíonn sé ach an radharc, ní athraíonn sé na bunchsonraí.",
     "tz_col_merchant": "Ceannaí",
     "tz_col_rule": "Achoimre ar Rialachán Tuartha",
     "tz_m_first": "An Chéad Cheannaí",
@@ -85,5 +85,7 @@
     "bridge_badge": "DROICHID",
     "missing_data_warn": "⚠️ <b>Easpa sonraí bunaidh!</b> Patrún á réamh-mheas. Gan sonraí ag"
   },
-  "other_languages_placeholder": "🌐 Teangacha eile"
+  "other_languages_placeholder": "🌐 Teangacha eile",
+  "default_baseline_summary": "Agus sonraí bonnlíne réamhshocraithe á n-úsáid: Faigheann an aip an tacar sonraí caighdeánach is déanaí ón bhfoinse chian; má tá sé as líne nó nach bhfuil sé ar fáil, filleann sé ar chomhaid CSV áitiúla, normalaíonn sé criosanna ama agus baintear rónta dúblacha.",
+  "default_loader_summary": "Achoimre ar lódáil sonraí: Scanann sé comhaid CSV bhailí, seiceálann sé nuashonruithe, cumascann sé taifid agus baintear dúbailt roimh réamhaisnéis (le taisce chun athlódáil níos tapúla)."
 }

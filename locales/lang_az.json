@@ -11,7 +11,7 @@
     "no_default": "ℹ️ Əsas məlumat yoxdur",
     "no_valid": "⚠️ Etibarlı məlumat sətri yoxdur",
     "read_error": "⚠️ Məlumatın oxunması xətası: `{e}`",
-    "uploader": "CSV yüklө",
+    "uploader": "CSV yüklə",
     "use_default": "📚 Varsayılan əsas məlumatlardan istifadə et",
     "slider_label": "🕰️ Zaman səyahəti (günlər)",
     "reset_time_travel": "🔄 Zaman səyahətini sıfırla",
@@ -19,7 +19,7 @@
     "success": "✅ İşləndi: {parts}",
     "failed": "❌ İşlənmə uğursuz oldu",
     "part_default": "{n} əsas məlumat",
-    "part_upload": "{n} yüklənmiş fayl",
+    "part_upload": "{n} fayl yükləndi",
     "gap_warning": "⚠️ **Məlumat boşluğu xəbərdarlığı:** **{n}** slot çatışmır.",
     "gap_detail_btn": "🔍 Təfərrüatlar",
     "gap_list_title": "**Ən son çatışmayan slotlar:**",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 Statik TRANS üstələndi (overridden)",
     "trans_using_static": "✅ Statik TRANS istifadə olunur",
     "trans_scanned_caption": "📥 Skan edildi: **{used}** slot (tələb olunur: {req})",
-    "trans_train_test": "📊 Təlim: {train} | Test: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Məzmunu redaktə et:",
     "err_widget_missing": "⚠️ `widget_template.html` tapılmadı.",
     "err_lang_files": "⚠️ Dil faylı xətası:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Mərhələ slotu",
     "tz_col_vn": "VN Vaxtı (UTC+7)",
     "tz_col_target": "UTC{tz_str} Vaxtı və Gün Dəyişikliyi",
-    "time_machine_guide": "🕰️ Zaman Maşını: Keçmiş və ya gələcək məlumatları yoxlamaq üçün günləri irəli və ya geri çəkin. Yalnız baxış rejimi.",
+    "time_machine_guide": "🕰️ Time Machine (Zaman səyahəti): Keçmiş və ya gələcək məlumatları/proqnozları görmək, tarixçəni müqayisə etmək və ssenariləri simulyasiya etmək üçün sürüşdürmə çubuğunu günlər üzrə geri və ya irəli çəkin. Yalnız görünüş bucağını dəyişir, ilkin məlumatları dəyişmir.",
     "tz_col_merchant": "Tacir",
     "tz_col_rule": "Proqnoz Qaydası Xülasəsi",
     "tz_m_first": "Birinci Tacir",
@@ -74,7 +74,7 @@
     "no_cand": "Proqnoz yoxdur",
     "src": "← mənbə",
     "src_actual": "← real slot",
-    "src_bridge": "← bridge mənbəyi",
+    "src_bridge": "← bridge-dən",
     "actual_hint": "CSV-dən real pattern",
     "bridge_hint": "Proqnozlaşdırılmış pattern (boşluğu doldurmaq üçün)",
     "fallback": "Ehtiyat",
@@ -83,7 +83,9 @@
     "check": "Yoxla",
     "real_badge": "REAL",
     "bridge_badge": "KÖRPÜ",
-    "missing_data_warn": "⚠️ <b>Orijinal məlumat çatışmır!</b> Qanunauyğunluq proqnozlaşdırılır. Burada məlumat yoxdur "
+    "missing_data_warn": "⚠️ <b>Orijinal məlumat çatışmır!</b> Qanunauyğunluq proqnozlaşdırılır. Burada məlumat yoxdur"
   },
-  "other_languages_placeholder": "🌐 Digər dillər"
+  "other_languages_placeholder": "🌐 Digər dillər",
+  "default_baseline_summary": "Standart baza məlumatlarından istifadə edərkən: Tətbiq uzaq mənbədən ən son standart məlumat toplusunu gətirir; oflayn və ya əlçatan olmadıqda yerli CSV fayllarına qayıdır, saat qurşaqlarını normallaşdırır və təkrarlanan sətirləri silir.",
+  "default_loader_summary": "Məlumat yükləmə xülasəsi: Etibarlı CSV fayllarını skan edir, yeniləmələri yoxlayır, qeydləri birləşdirir və proqnozdan əvvəl təkrarlananları silir (daha sürətli yenidən yükləmə üçün keş var)."
 }

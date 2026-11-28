@@ -83,7 +83,9 @@
     "check": "Verificar",
     "real_badge": "REAL",
     "bridge_badge": "DROICHEAD",
-    "missing_data_warn": "⚠️ <b>Data original mancant!</b> Prediction de regul. Null data a "
+    "missing_data_warn": "⚠️ <b>Data original mancant!</b> Prediction de regul. Null data a"
   },
-  "other_languages_placeholder": "🌐 Altricos lingues"
+  "other_languages_placeholder": "🌐 Altricos lingues",
+  "default_baseline_summary": "Quand usa li predefinit baseline data: Li application prender li max recent standard dataset del remote fonte; si offline o non disponibil, it recurrer a local CSV files, normalisar fus horari, e deduplicar files.",
+  "default_loader_summary": "Summaria de cargament de data: Scanna valid CSV files, controlla actualisationes, miscer records, e deduplicar entradas ante prediction (con cache por plu rapid recargas)."
 }

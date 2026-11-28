@@ -15,7 +15,7 @@
     "use_default": "📚 Implijout ar roadoù dre ziouer",
     "slider_label": "🕰️ Beaj er c'hent (deizioù)",
     "reset_time_travel": "🔄 Adsevel ar veaj er c'hent",
-    "upload_hint": "👆 Kargañ ur CSV evit kregiñ ganti",
+    "upload_hint": "👆 Kargañ ar CSV evit kregiñ",
     "success": "✅ Deuet eo da vat: {parts}",
     "failed": "❌ C'hwitadenn war an tretiñ",
     "part_default": "{n} titour dre ziouer",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 TRANS statikel flastretaet",
     "trans_using_static": "✅ O implijout TRANS statikel",
     "trans_scanned_caption": "📥 C'hwilluret: **{used}** slot (rekis: {req})",
-    "trans_train_test": "📊 Kelenn: {train} | Test: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Kemmañ amkan:",
     "err_widget_missing": "⚠️ N'eo ket bet kavet `widget_template.html`.",
     "err_lang_files": "⚠️ Fazi restr yezh:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Maen-ment ar c'hwec'h-gwech",
     "tz_col_vn": "Eur VN (UTC+7)",
     "tz_col_target": "Eur UTC{tz_str} & Kemm Deiz",
-    "time_machine_guide": "🕰️ Mekaniker Amzer: Lakait an deizioù da vont war-gil pe war-raok evit sellout ouzh an roadennoù.",
+    "time_machine_guide": "🕰️ Time Machine (Beaj en amzer): Lakait ar ruzenn da vont war-gil pe war-raok e deizioù evit gwelout roadennoù/rakweladennoù en tremened pe en dazont, keñveriañ an istor haSimulator senariooù. Ne gemm nemet ar gwel, ne gemm ket ar roadennoù orin.",
     "tz_col_merchant": "Marc'hadour",
     "tz_col_rule": "Berraenn ar Reolenn",
     "tz_m_first": "Marc'hadour Kentañ",
@@ -85,5 +85,7 @@
     "bridge_badge": "PON",
     "missing_data_warn": "⚠️ <b>Mankout a ra ar roadoù orin!</b> Raktreset eo ar patrom. Titour ebet e"
   },
-  "other_languages_placeholder": "🌐 Yezhoù all"
+  "other_languages_placeholder": "🌐 Yezhoù all",
+  "default_baseline_summary": "Pa implijer an diaz roadennoù dre ziouer: Ar programm a glask ar strollad roadennoù standard diwezhañ eus ar vammenn a-bell; ma vez diziamzer pe anwelus, e tistro d'ar restroù CSV lec'hel, e laka ar strolladoù eurioù reizh hag e tiles an diouzhtuioù treuz.",
+  "default_loader_summary": "Karload roadennoù berr-ha-berr: Skaniñ ar restroù CSV talvoudek, gwiriañ an hizivadennoù, strollañ an enrolladennoù, hag tilemel an diouzhtuioù kent ar rakwel (gant ur c'huzh evit kargañ buanoc'h en-dro)."
 }

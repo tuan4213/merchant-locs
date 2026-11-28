@@ -19,7 +19,7 @@
     "success": "✅ Obrađeno: {parts}",
     "failed": "❌ Obrada neuspješna",
     "part_default": "{n} osnovnih podataka",
-    "part_upload": "{n} učitanih datoteka",
+    "part_upload": "Učitano datoteka: {n}",
     "gap_warning": "⚠️ **Upozorenje o nedostajućim podacima:** Otkriveno je **{n}** slotova koji nedostaju.",
     "gap_detail_btn": "🔍 Detalji",
     "gap_list_title": "**Najnoviji slotovi koji nedostaju:**",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 Statički TRANS je prepisan",
     "trans_using_static": "✅ Korištenje statičkog TRANS-a",
     "trans_scanned_caption": "📥 Skenirano: **{used}** slotova (traženo: {req})",
-    "trans_train_test": "📊 Trening: {train} | Test: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Uredi sadržaj:",
     "err_widget_missing": "⚠️ Nije pronađen `widget_template.html`.",
     "err_lang_files": "⚠️ Greška u jezičnim datotekama:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Granični isrok",
     "tz_col_vn": "VN vrijeme (UTC+7)",
     "tz_col_target": "UTC{tz_str} vrijeme i pomak dana",
-    "time_machine_guide": "🕰️ Vremenska mašina: Pomjerite dane nazad ili naprijed na klizaču za pregled prošlih/budućih podataka.",
+    "time_machine_guide": "🕰️ Time Machine (Vremenski putnik): Pomjerajte klizač unazad ili unaprijed u danima da vidite podatke/prognoze u prošlosti ili budućnosti, uporedite historiju i simulirate scenarije. Mijenja samo ugao prikaza, ne mijenja izvorne podatke.",
     "tz_col_merchant": "Trgovac",
     "tz_col_rule": "Sažetak pravila predviđanja",
     "tz_m_first": "Prvi trgovac",
@@ -83,7 +83,9 @@
     "check": "Provjeri",
     "real_badge": "STVARNO",
     "bridge_badge": "MOST",
-    "missing_data_warn": "⚠️ <b>Originalni podaci nedostaju!</b> Predviđanje pravila. Nema podataka na "
+    "missing_data_warn": "⚠️ <b>Originalni podaci nedostaju!</b> Predviđanje pravila. Nema podataka na"
   },
-  "other_languages_placeholder": "🌐 Ostali jezici"
+  "other_languages_placeholder": "🌐 Ostali jezici",
+  "default_baseline_summary": "Kada koristite podrazumijevane osnovne podatke: Aplikacija preuzima najnoviji standardni skup podataka sa udaljenog izvora; ako je van mreže ili nedostupan, vraća se na lokalne CSV datoteke, normalizuje vremenske zone i uklanja duplikate.",
+  "default_loader_summary": "Sažetak učitatelja podataka: Skenira važeće CSV datoteke, provjerava ažuriranja, spaja zapise i uklanja duplicirane zapise prije predviđanja (uz keširanje za brža ponovna učitavanja)."
 }

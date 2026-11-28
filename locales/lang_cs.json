@@ -15,11 +15,11 @@
     "use_default": "📚 Použít výchozí data na pozadí",
     "slider_label": "🕰️ Cestování časem (dny)",
     "reset_time_travel": "🔄 Resetovat cestování časem",
-    "upload_hint": "👆 Nahrajte CSV pro spuštění",
+    "upload_hint": "👆 Nahrajte CSV pro zahájení",
     "success": "✅ Zpracováno: {parts}",
     "failed": "❌ Zpracování selhalo",
     "part_default": "{n} dat na pozadí",
-    "part_upload": "{n} nahraných souborů",
+    "part_upload": "Nahráno souborů: {n}",
     "gap_warning": "⚠️ **Varování o chybějících datech:** Zjištěno **{n}** chybějících slotů.",
     "gap_detail_btn": "🔍 Podrobnosti",
     "gap_list_title": "**Nejnovější chybějící sloty:**",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 Statický TRANS přepsán",
     "trans_using_static": "✅ Používá se statický TRANS",
     "trans_scanned_caption": "📥 Naskenováno: **{used}** slotů (požadováno: {req})",
-    "trans_train_test": "📊 Trénink: {train} | Test: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Upravit obsah:",
     "err_widget_missing": "⚠️ Soubor `widget_template.html` nebyl nalezen.",
     "err_lang_files": "⚠️ Chyba jazykového souboru:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Milník slotu",
     "tz_col_vn": "Čas VN (UTC+7)",
     "tz_col_target": "Čas a posun UTC{tz_str}",
-    "time_machine_guide": "🕰️ Stroj času: Posunutím dnů zkontrolujte minulá či budoucí data a simulujte scénáře. Pouze pro čtení.",
+    "time_machine_guide": "🕰️ Time Machine (Cestování v čase): Posunutím posuvníku o dny zpět nebo vpřed zobrazíte historická či budoucí data/předpovědi, porovnáte historii a nasimulujete scénáře. Mění pouze pohled, neupravuje původní data.",
     "tz_col_merchant": "Obchodník",
     "tz_col_rule": "Souhrn pravidel",
     "tz_m_first": "První obchodník",
@@ -85,5 +85,7 @@
     "bridge_badge": "BRIDGE",
     "missing_data_warn": "⚠️ <b>Původní data chybí!</b> Předpověď vzoru. Žádná data na"
   },
-  "other_languages_placeholder": "🌐 Další jazyky"
+  "other_languages_placeholder": "🌐 Další jazyky",
+  "default_baseline_summary": "Při použití výchozích základních dat: Aplikace načte nejnovější standardní datovou sadu ze vzdáleného zdroje; pokud je offline nebo nedostupná, přepne na místní soubory CSV, normalizuje časová pásma a odstraní duplicitní řádky.",
+  "default_loader_summary": "Souhrn načítání dat: Prohledá platné soubory CSV, zkontroluje aktualizace, sloučí záznamy a před předpovědí odstraní duplicity (s mezipamětí pro rychlejší opětovné načtení)."
 }

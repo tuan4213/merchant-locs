@@ -11,15 +11,15 @@
     "no_default": "ℹ️ Akɔnta ƒe akpa mele o",
     "no_valid": "⚠️ Nyatakaka fetu nyuitɔ mele o",
     "read_error": "⚠️ Vodada le nyatakaka xlẽɣi: `{e}`",
-    "uploader": "Tsɔ CSV ɖe dzi",
+    "uploader": "Tsɔ CSV kɔ",
     "use_default": "📚 Zã akɔnta ƒe akpa si li xoxo",
     "slider_label": "🕰️ Ɣeyiɣi zɔzɔ (ŋkeke)",
     "reset_time_travel": "🔄 Trɔ ɣeyiɣi zɔzɔ ɖe nɔƒe",
-    "upload_hint": "👆 Tsɔ CSV ɖe dzi bene nase ɖe nɔƒe",
+    "upload_hint": "👆 Tsɔ CSV kɔ be nàdze egɔme",
     "success": "✅ Wode dɔ asi na: {parts}",
     "failed": "❌ Dɔwɔwɔ mesɔ o",
     "part_default": "{n} akɔnta ƒe akpa",
-    "part_upload": "{n} fael siwo woɖe ɖe dzi",
+    "part_upload": "Wotsɔ fael {n} kɔ",
     "gap_warning": "⚠️ **Nyɔŋuɖɔɖoɖo Le Nyatakaka Sɔŋ Me:** Kpɔ **{n}** slot siwo bu.",
     "gap_detail_btn": "🔍 Kpɔ eme",
     "gap_list_title": "**Slot siwo bu kplikplikpli:**",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Milestonese slot",
     "tz_col_vn": "VN Gaƒoƒo (UTC+7)",
     "tz_col_target": "UTC{tz_str} Gaƒoƒo & Ŋkekenyenye",
-    "time_machine_guide": "🕰️ Gaƒoƒo ƒe Mashin: Tsɔ ŋkeke yi ŋgɔ alo megbe le slider dzi bene nàkpɔ ŋutinya alo nɔnɔme siwo gbɔna.",
+    "time_machine_guide": "🕰️ Time Machine (Ɣeyiɣi zɔzɔ): Tsɔ slider-a yi megbe alo ŋgɔ le ŋkekewo me be nàkpɔ data/gblɔɖi siwo va yi alo siwo gbɔna, atsɔ akɔ kple ŋutinya eye nàwɔ kpɔɖeŋu le nɔnɔmewo ŋu. Kpɔkpɔ ƒe kpɔɖeŋu koe wòtrɔna, metrɔa gɔmedze data o.",
     "tz_col_merchant": "Asitsala",
     "tz_col_rule": "Nufiafia ƒe Se ƒe Akɔnta",
     "tz_m_first": "Asitsala Gbãtɔ",
@@ -85,5 +85,7 @@
     "bridge_badge": "BRIDGE",
     "missing_data_warn": "⚠️ <b>Nyatakaka vavã bu!</b> Pattern ŋgɔjiyi. Nyatakaka mele teƒe o"
   },
-  "other_languages_placeholder": "🌐 Gbe bubuwo"
+  "other_languages_placeholder": "🌐 Gbe bubuwo",
+  "default_baseline_summary": "Ne èzã gɔmedze default data: App-a tsɔa standard dataset yeyetɔ kekeake tso teƒe si le adzɔge; ne ƒomedodo mele o alo meli o la, etrɔna yia lokal CSV faelwo gbɔ, trɔa ɣeyiɣi nutowo wòsɔna eye wòɖea fli siwo le eve-eve ɖa.",
+  "default_loader_summary": "Data tsɔtsɔ kɔ ƒe kpuie: Edzroa CSV fael nyuitɔwo me, kpɔa tɔtrɔ yeyewo, ƒoa nuŋɔŋlɔwo nu eye wòɖea nu siwo le eve-eve ɖa hafi agblɔ ɖi (cache li be wòagatrɔ akɔ kabakaba)."
 }

@@ -11,15 +11,15 @@
     "no_default": "ℹ️ No base data yet",
     "no_valid": "⚠️ A i no gat ol gutpela data ro",
     "read_error": "⚠️ Error reading data: `{e}`",
-    "uploader": "Apim CSV",
+    "uploader": "Aplodema CSV",
     "use_default": "📚 Use default base data",
     "slider_label": "🕰️ Time travel (days)",
     "reset_time_travel": "🔄 Reset time travel",
-    "upload_hint": "👆 Upload CSV to start",
+    "upload_hint": "👆 Aplodema CSV blong statem",
     "success": "✅ Wok i pinis: {parts}",
     "failed": "❌ Process failed",
     "part_default": "{n} base data",
-    "part_upload": "{n} uploaded file",
+    "part_upload": "{n} fael i aplodema",
     "gap_warning": "⚠️ **Warning missing data:** Found **{n}** missing slots.",
     "gap_detail_btn": "🔍 Detail",
     "gap_list_title": "**Ol ples i lus husat i stap klostu:**",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 Statik TRANS i ovarem",
     "trans_using_static": "✅ Yusim static TRANS",
     "trans_scanned_caption": "📥 Lukluk pinis: **{used}** ol slot (i laik: {req})",
-    "trans_train_test": "📊 Tren: {train} | Test: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Senisim tok:",
     "err_widget_missing": "⚠️ Missing `widget_template.html`.",
     "err_lang_files": "⚠️ Piksa bilong tok gavman i gat rong:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Slot mileston",
     "tz_col_vn": "VN Taem (UTC+7)",
     "tz_col_target": "UTC{tz_str} Taem mo DeJenis",
-    "time_machine_guide": "🕰️ Taem Masin: Muvem de baksait o foret long slaeda blong luk ol pas o fiuja data. Blong luk nomo.",
+    "time_machine_guide": "⌛️ Time Machine (Travol long taem): Muvum slaeda i go bak o i gohed long dei blong luk data/prediksen long bifo o fiuja, skelem histri mo simuletem sinario. I jenisim view nomo, i no jenisim original data.",
     "tz_col_merchant": "Mecen",
     "tz_col_rule": "Rul Samari",
     "tz_m_first": "Fastaem Merchant",
@@ -83,7 +83,9 @@
     "check": "Jek",
     "real_badge": "TRU",
     "bridge_badge": "BRIJ",
-    "missing_data_warn": "⚠️ <b>Orijinal data i mis!</b> Predik rule. No data long "
+    "missing_data_warn": "⚠️ <b>Orijinal data i mis!</b> Predik rule. No data long"
   },
-  "other_languages_placeholder": "🌐 Olgeta narafala lanwis"
+  "other_languages_placeholder": "🌐 Olgeta narafala lanwis",
+  "default_baseline_summary": "Taem yu yusum difolt beslaen data: Ap i tekem niuwan standad dataset long remot sos; mo long taem we i oflaen o i no save luk, i foldaon i go bak long ol lokal CSV fael, i mekem ol taem zon i semmak, mo i klinim ol dabol rod.",
+  "default_loader_summary": "Samari blong loadem data: I skenem ol gudfala CSV fael, jekem ol update, joenem ol rekod, mo i karemaot ol dabol entri bifo long prediksen (wetem caching blong save load kwiktaem bakegen)."
 }

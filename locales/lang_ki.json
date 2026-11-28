@@ -47,23 +47,23 @@
     "err_widget_missing": "⚠️ `widget_template.html` ndĩoneka.",
     "err_lang_files": "⚠️ Mahītia ma fayū ya thiomi:",
     "csv_logic_cols_html": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">Rūroti rwa CSV:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID angīkorwo ĩrīho - ti ya ihinda/kanya)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(mūthīka wa thaa 6 chia kanya)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(ūhoro wa mūhianīre/indo)</span></span></div>",
-    "tz_milestone_guide": "Timezone & conversion (UTC{tz_str}): Slider adjusts display timezone; shifting UTC may move a merchant into the previous or next day.",
+    "tz_milestone_guide": "Kĩcigo kĩa ihinda & ũgarũrĩku (UTC{tz_str}): Slider nĩ ĩgarũraga kĩcigo kĩa ihinda kĩa kuonania; kũgarũra UTC no gũtũme mwonjoria athiĩ mũthenya ũrĩa ũhĩtũku kana ũrĩa ũrokĩte.",
     "tz_col_slot": "Mĩhari ya slot",
-    "tz_col_vn": "VN Time (UTC+7)",
-    "tz_col_target": "UTC{tz_str} Time & Day Shift",
-    "time_machine_guide": "🕰️ Time Machine: Shift days backward or forward on the slider to inspect past or future data/predictions, compare history, and simulate scenarios. View-only; source data is untouched.",
-    "tz_col_merchant": "Merchant",
-    "tz_col_rule": "Prediction Rule Summary",
-    "tz_m_first": "First Merchant",
-    "tz_m_second": "Merchant 2",
-    "tz_m_third": "Merchant 3",
-    "tz_m_last": "Last Merchant",
-    "tz_day_prev": "Prev day",
-    "tz_day_same": "Same day",
-    "tz_day_next": "Next day",
-    "tz_rule_first": "04:00 VN base: prefers actual data, checks phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; on gaps 16 / 116 / 132 or cycle 1072 uses k*116 + p*16 across k, p to match phase, filling gaps forward if missing.",
-    "tz_rule_mid": "Defaults to 119 rhythm (k*119 + jitter); when gap is 16 / 116 / 132 or hits cycle 1072 (14-step pattern), uses k*116 + p*16 across k, p to shift into the matching Phase A (A4 / A3).",
-    "tz_rule_last": "Wraps along 119 rhythm (k*119 + jitter); on gaps 16 / 116 / 132 or cycle 1072 (k*116 + p*16 across k, p), favors adjusted phase A2 / C7 and falls back when data is missing."
+    "tz_col_vn": "Ihinda rĩa VN (UTC+7)",
+    "tz_col_target": "Ihinda rĩa UTC{tz_str} & Kũgarũrũka kwa Mũthenya",
+    "time_machine_guide": "🕰️ Time Machine: Garũra mathenya na thutha kana na mbere thĩinĩ wa slider nĩguo ũrore ndata/maũrathi ma tene kana ma ihinda rĩũkĩte, ũringithanie rũgano rwa tene, na ũgerekanie maũndũ. Nĩ ya kwĩrorera tu; ndata ya kĩhumo ndĩhutĩtio.",
+    "tz_col_merchant": "Mwonjoria",
+    "tz_col_rule": "Ũrĩa Kĩrĩra kĩa Ũrathi Gĩtariĩ",
+    "tz_m_first": "Mwonjoria wa Mbere",
+    "tz_m_second": "Mwonjoria 2",
+    "tz_m_third": "Mwonjoria 3",
+    "tz_m_last": "Mwonjoria wa Mũthia",
+    "tz_day_prev": "Mũthenya mũhĩtũku",
+    "tz_day_same": "Mũthenya o ũcio",
+    "tz_day_next": "Mũthenya ũrĩa ũngĩ",
+    "tz_rule_first": "Kĩhumo kĩa 04:00 VN: yendete ndata ya kũna, ĩkrora mũthiĩre wa phase & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter thĩinĩ wa k, p; mahũnyĩ-inĩ ma 16 / 116 / 132 kana cycle 1072 ĩhũthagĩra k*116 + p*16 thĩinĩ wa k, p nĩguo ĩringane na phase, ĩkĩiyũria mahũnya na mbere angĩkorwo nĩ mabatĩku.",
+    "tz_rule_mid": "Ĩtambũragĩra rhythm ya 119 (k*119 + jitter); rĩrĩa ihũnya rĩrĩ 16 / 116 / 132 kana rĩakinya cycle 1072 (mũbango wa matua 14), ĩhũthagĩra k*116 + p*16 thĩinĩ wa k, p nĩguo ĩgarũrũkĩre thĩinĩ wa Phase A ĩrĩa ĩringaine nayo (A4 / A3).",
+    "tz_rule_last": "Yororokaga kũringana na rhythm ya 119 (k*119 + jitter); harĩ mahũnya ma 16 / 116 / 132 kana cycle 1072 (k*116 + p*16 thĩinĩ wa k, p), yendete phase A2 / C7 ĩrĩa njokererie na ĩgacoka thutha rĩrĩa ndata ĩtarĩ kuo."
   },
   "widget": {
     "title": "Handu ha Merchant",
@@ -85,5 +85,7 @@
     "bridge_badge": "BRIDGE",
     "missing_data_warn": "⚠️ <b>Ũhoro wa kīambīrīria nĩ mwaga!</b> Kūratha mūhianīre. Gũtirĩ ūhoro harī"
   },
-  "other_languages_placeholder": "🌐 Njoki ingĩ"
+  "other_languages_placeholder": "🌐 Njoki ingĩ",
+  "default_baseline_summary": "Riria ühuthagira icira cia mbere cia bata: App ictukia dataset ya thii ya gatagati kuuma handü hari küra; kana yari offline kana tiyaoneka, ihotithagia mahuti ma CSV ma gicigo, ihotithagia thigari cia thaa, na igacokia mĩoroto mĩiganu.",
+  "default_loader_summary": "Ündü wa kũpakia icira: Ĩcabagia mahuti ma CSV ma ma, ĩcungaga marũhu, ĩgacokaniria marigithano, na igacokia mĩoroto ya mĩthia mbere ya küringwo (na cache ya gũthiĩ na mĩako mĩesi)."
 }

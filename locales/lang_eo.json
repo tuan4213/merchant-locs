@@ -19,7 +19,7 @@
     "success": "✅ Traktite: {parts}",
     "failed": "❌ Traktado malsukcesis",
     "part_default": "{n} bazaj datumoj",
-    "part_upload": "{n} alŝutitaj dosieroj",
+    "part_upload": "{n} dosieroj alŝutitaj",
     "gap_warning": "⚠️ **Averto pri mankantaj datumoj:** Detektitaj **{n}** mankantaj fendoj.",
     "gap_detail_btn": "🔍 Detaloj",
     "gap_list_title": "**Plej lastaj mankantaj fendoj:**",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Fenda mejloŝtono",
     "tz_col_vn": "VN-horo (UTC+7)",
     "tz_col_target": "UTC{tz_str} Horo & Taga Ŝanĝo",
-    "time_machine_guide": "🕰️ Tempomaŝino: Ŝovu tagojn malantaŭen aŭ antaŭen per la glitigilo por inspekti pasintajn/estontajn datumojn kaj simuli scenarojn. Nur videbla.",
+    "time_machine_guide": "🕰️ Time Machine (Tempovojaĝo): Movu la ŝovilon malantaŭen aŭ antaŭen en tagoj por vidi datumojn/prognozojn de la pasinteco aŭ estonteco, kompari historion kaj simuli scenarojn. Ĝi ŝanĝas nur la vidpunkton, ne la originalajn datumojn.",
     "tz_col_merchant": "Komercisto",
     "tz_col_rule": "Resumo de Antaŭdiro-Regulo",
     "tz_m_first": "Unua Komercisto",
@@ -83,7 +83,9 @@
     "check": "Kontroli",
     "real_badge": "FAKTA",
     "bridge_badge": "PONTO",
-    "missing_data_warn": "⚠️ <b>Originaj datumoj mankas!</b> Prognozo de reguleco. Neniuj datumoj ĉe "
+    "missing_data_warn": "⚠️ <b>Originaj datumoj mankas!</b> Prognozo de reguleco. Neniuj datumoj ĉe"
   },
-  "other_languages_placeholder": "🌐 Aliaj lingvoj"
+  "other_languages_placeholder": "🌐 Aliaj lingvoj",
+  "default_baseline_summary": "Kiam oni uzas implicitajn bazajn datumojn: La aplikaĵo prenas la plej novan norman datumaron el la fora fonto; se senkonekte aŭ neatingeble, ĝi revenas al lokaj CSV-dosieroj, normigas horzonojn kaj forigas duoblajn vicojn.",
+  "default_loader_summary": "Resumo de datumŝarĝo: Skanas validajn CSV-dosierojn, kontrolas ĝisdatigojn, kunfandas rikordojn kaj forigas duoblaĵojn antaŭ prognozo (kun kaŝmemoro por pli rapida reŝargo)."
 }

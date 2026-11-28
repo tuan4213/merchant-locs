@@ -19,7 +19,7 @@
     "success": "✅ Käsitelty: {parts}",
     "failed": "❌ Käsittely epäonnistui",
     "part_default": "{n} taustatiedot",
-    "part_upload": "{n} ladattua tiedostoa",
+    "part_upload": "{n} tiedostoa ladattu",
     "gap_warning": "⚠️ **Varoitus puuttuvista tiedoista:** Havaittu **{n}** puuttuvaa slottia.",
     "gap_detail_btn": "🔍 Yksityiskohdat",
     "gap_list_title": "**Viimeisimmät puuttuvat slotit:**",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Aikavälin virstanpylväs",
     "tz_col_vn": "VN-aika (UTC+7)",
     "tz_col_target": "UTC{tz_str} aika ja päivän vaihto",
-    "time_machine_guide": "🕰️ Aikakone: Siirrä päiviä taakse- tai eteenpäin tutkiaksesi menneitä tai tulevia tietoja/ennusteita, vertaillaksesi historiaa ja simuloidaksesi skenaarioita. Vain luku; lähdetietoihin ei kosketa.",
+    "time_machine_guide": "🕰️ Time Machine (Aikamatka): Siirrä liukusäädintä taaksepäin tai eteenpäin päivissä nähdäksesi menneisyyden tai tulevaisuuden tiedot/ennusteet, vertaillaksesi historiaa ja simuloidaksesi skenaarioita. Muuttaa vain näkökulmaa, ei muokkaa alkuperäisiä tietoja.",
     "tz_col_merchant": "Kauppias",
     "tz_col_rule": "Ennustesääntöjen yhteenveto",
     "tz_m_first": "Ensimmäinen kauppias",
@@ -83,7 +83,9 @@
     "check": "Tarkista",
     "real_badge": "TODELLINEN",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Alkuperäiset tiedot puuttuvat!</b> Kuvioennuste. Ei tietoja kohteessa "
+    "missing_data_warn": "⚠️ <b>Alkuperäiset tiedot puuttuvat!</b> Kuvioennuste. Ei tietoja kohteessa"
   },
-  "other_languages_placeholder": "🌐 Muut kielet"
+  "other_languages_placeholder": "🌐 Muut kielet",
+  "default_baseline_summary": "Oletusperustietoja käytettäessä: Sovellus hakee uusimman vakiotietoaineiston etälähteestä; jos se on offline-tilassa tai ei saatavilla, se palaa paikallisiin CSV-tiedostoihin, normalisoi aikavyöhykkeet ja poistaa päällekkäiset rivit.",
+  "default_loader_summary": "Tietojen latauksen yhteenveto: Tarkistaa kelvolliset CSV-tiedostot, hakee päivitykset, yhdistää tietueet ja poistaa kaksoiskappaleet ennen ennustetta (välimuisti nopeampaa uudelleenlatausta varten)."
 }

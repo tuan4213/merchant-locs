@@ -47,23 +47,23 @@
     "err_widget_missing": "⚠️ Аддöма абу `widget_template.html`.",
     "err_lang_files": "⚠️ Кыв файл сьöкыдлун:",
     "csv_logic_cols_html": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">CSV логика столбец:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(кад пасъяс)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(торъяс)</span></span></div>",
-    "tz_milestone_guide": "Timezone & conversion (UTC{tz_str}): Slider adjusts display timezone; shifting UTC may move a merchant into the previous or next day.",
+    "tz_milestone_guide": "Кад кытш да вуджӧдӧм (UTC{tz_str}): Слайдер лӧсьӧдӧ петкӧдлана кад кытш; UTC вашӧдӧм вермас вуджӧдны вузасьысьӧс воддза либӧ локсьысь лунӧ.",
     "tz_col_slot": "Веха слота",
-    "tz_col_vn": "VN Time (UTC+7)",
-    "tz_col_target": "UTC{tz_str} Time & Day Shift",
-    "time_machine_guide": "🕰️ Time Machine: Shift days backward or forward on the slider to inspect past or future data/predictions, compare history, and simulate scenarios. View-only; source data is untouched.",
-    "tz_col_merchant": "Merchant",
-    "tz_col_rule": "Prediction Rule Summary",
-    "tz_m_first": "First Merchant",
-    "tz_m_second": "Merchant 2",
-    "tz_m_third": "Merchant 3",
-    "tz_m_last": "Last Merchant",
-    "tz_day_prev": "Prev day",
-    "tz_day_same": "Same day",
-    "tz_day_next": "Next day",
-    "tz_rule_first": "04:00 VN base: prefers actual data, checks phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; on gaps 16 / 116 / 132 or cycle 1072 uses k*116 + p*16 across k, p to match phase, filling gaps forward if missing.",
-    "tz_rule_mid": "Defaults to 119 rhythm (k*119 + jitter); when gap is 16 / 116 / 132 or hits cycle 1072 (14-step pattern), uses k*116 + p*16 across k, p to shift into the matching Phase A (A4 / A3).",
-    "tz_rule_last": "Wraps along 119 rhythm (k*119 + jitter); on gaps 16 / 116 / 132 or cycle 1072 (k*116 + p*16 across k, p), favors adjusted phase A2 / C7 and falls back when data is missing."
+    "tz_col_vn": "VN кад (UTC+7)",
+    "tz_col_target": "UTC{tz_str} кад да лун вашӧдӧм",
+    "time_machine_guide": "🕰️ Кад машина: Слайдер вылын вашӧдӧй лунъяссӧ бӧрӧ либӧ водзӧ важ либӧ локсьысь юӧръяс/прогнозъяс видзӧдлӧм понда, история ӧткодявны да сценарийяс модельируйтны. Сӧмын видзӧдӧм понда; подув юӧръяс кольччӧны вежсьытӧг.",
+    "tz_col_merchant": "Вузасьысь",
+    "tz_col_rule": "Прогноз правилӧяс дженьыда",
+    "tz_m_first": "Медводдза вузасьысь",
+    "tz_m_second": "Вузасьысь 2",
+    "tz_m_third": "Вузасьысь 3",
+    "tz_m_last": "Бӧръя вузасьысь",
+    "tz_day_prev": "Воддза лун",
+    "tz_day_same": "Сійӧ жӧ лун",
+    "tz_day_next": "Мӧд лун",
+    "tz_rule_first": "04:00 VN подув: медводз босьтӧ збыль юӧръяс, видзӧдӧ фаза мунӧм да k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter став k, p серти; 16 / 116 / 132 пропускъяс либӧ 1072 цикл дырйи вӧдитчӧ k*116 + p*16 став k, p серти фаза лӧсьӧдӧм понда, тыртӧ водзӧ пропускъяссӧ, кӧть эськӧ абуӧсь.",
+    "tz_rule_mid": "Подувсян 119 ритм (k*119 + jitter); кор пропуск лоӧ 16 / 116 / 132 либӧ воӧ 1072 циклӧ (14-коса визь), вӧдитчӧ k*116 + p*16 став k, p серти лӧсялана Phase A (A4 / A3) вылӧ вежӧм понда.",
+    "tz_rule_last": "Мунӧ 119 ритм кузя (k*119 + jitter); 16 / 116 / 132 пропускъяс либӧ 1072 цикл дырйи (k*116 + p*16 став k, p серти), медводз босьтӧ лӧсьӧдӧм phase A2 / C7 да бӧрӧ кольччӧ запасной вариант вылӧ, кор юӧръяс абуӧсь."
   },
   "widget": {
     "title": "Вӧвӧлöм ин",
@@ -83,7 +83,9 @@
     "check": "Виссьöны",
     "real_badge": "ТУЙ",
     "bridge_badge": "МОСТ",
-    "missing_data_warn": "⚠️ <b>Тöдöмлунъяс абу!</b> Веськöдöм. Абу тöдöмлун тані "
+    "missing_data_warn": "⚠️ <b>Тöдöмлунъяс абу!</b> Веськöдöм. Абу тöдöмлун тані"
   },
-  "other_languages_placeholder": "🌐 Mukа kyvӣjas"
+  "other_languages_placeholder": "🌐 Mukа kyvӣjas",
+  "default_baseline_summary": "Standard base-data curöni: App ötleas sljodaj stendart dataset distantisno övüvö; ezh offline libo edisjija, so vetli local CSV fayljo, normirujit tz-sjo, i ubirit dublikato.",
+  "default_loader_summary": "Data jüjöm samari: Pervirit sljodaj CSV fayljo, ucit svejic, so otdelja zapisjo, i ubirit dublikato pred prognozom (cachingke blistöri vodövön)."
 }

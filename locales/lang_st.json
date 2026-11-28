@@ -83,7 +83,9 @@
     "check": "Hlahloba",
     "real_badge": "SEBELE",
     "bridge_badge": "BOROA",
-    "missing_data_warn": "⚠️ <b>Dintlha tsa qalo di haella!</b> Ho inahaneloa mokgwa. Ha ho dintlha ho "
+    "missing_data_warn": "⚠️ <b>Dintlha tsa qalo di haella!</b> Ho inahaneloa mokgwa. Ha ho dintlha ho"
   },
-  "other_languages_placeholder": "🌐 Lipuo tse ling"
+  "other_languages_placeholder": "🌐 Lipuo tse ling",
+  "default_baseline_summary": "Ha o sebedisa data ea baseline ea kamehla: Sesebelisoa se nka sehlopha sa data sa morao-rao ho tsoa mohloling oa hole; ha e le offline kapa e sa fumanehe, e khutlela ho themplete ea CSV ea lehae, e hlophisa libaka tsa nako, mme e tlosa mela e pheta-phetoang.",
+  "default_loader_summary": "Kakaretso ea ho kenya data: E hlahloba faele ea CSV e molaong, e hlahloba lintlafatso, e kopanya rekoto, mme e tlosa likenyelletso tse pheta-phetoang pele e bolela esale pele (ka caching bakeng sa ho jarolla kapele)."
 }

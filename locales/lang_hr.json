@@ -19,7 +19,7 @@
     "success": "✅ Obrađeno: {parts}",
     "failed": "❌ Obrada neuspješna",
     "part_default": "{n} osnovnih podataka",
-    "part_upload": "{n} učitanih datoteka",
+    "part_upload": "Učitano datoteka: {n}",
     "gap_warning": "⚠️ **Upozorenje o nedostatku podataka:** Pronađeno je **{n}** praznih slotova.",
     "gap_detail_btn": "🔍 Detalji",
     "gap_list_title": "**Najnoviji nedostajući slotovi:**",
@@ -85,5 +85,7 @@
     "bridge_badge": "MOST",
     "missing_data_warn": "⚠️ <b>Izvorni podaci nedostaju!</b> Predviđanje pravila. Nema podataka na"
   },
-  "other_languages_placeholder": "🌐 Ostali jezici"
+  "other_languages_placeholder": "🌐 Ostali jezici",
+  "default_baseline_summary": "Kada koristite zadane osnovne podatke: Aplikacija dohvaća najnoviji standardni skup podataka s udaljenog izvora; ako je izvan mreže, koristi lokalne CSV datoteke, normalizira vremenske zone i uklanja duplicirane retke.",
+  "default_loader_summary": "Sažetak učitavanja podataka: Skenira važeće CSV datoteke, provjerava ažuriranja, spaja zapise i uklanja duplicirane unose prije predviđanja (s predmemoriranjem)."
 }

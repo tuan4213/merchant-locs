@@ -15,7 +15,7 @@
     "use_default": "📚 Usar datos base predeterminados",
     "slider_label": "🕰️ Viaje en el tiempo (días)",
     "reset_time_travel": "🔄 Restablecer viaje en el tiempo",
-    "upload_hint": "👆 Sube un CSV para comenzar",
+    "upload_hint": "👆 Sube un CSV para empezar",
     "success": "✅ Procesado: {parts}",
     "failed": "❌ Error en el procesamiento",
     "part_default": "{n} datos base",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Hito de intervalo",
     "tz_col_vn": "Hora VN (UTC+7)",
     "tz_col_target": "Hora y Día UTC{tz_str}",
-    "time_machine_guide": "🕰️ Máquina del tiempo: Mueve días en el control deslizante para inspeccionar datos pasados o futuros, comparar historial y simular escenarios. Solo lectura.",
+    "time_machine_guide": "🕰️ Time Machine (Viaje en el tiempo): Desplaza el control deslizante hacia atrás o hacia adelante en días para ver datos/predicciones del pasado o del futuro, comparar el historial y simular escenarios. Solo cambia la vista, no modifica los datos originales.",
     "tz_col_merchant": "Comercio",
     "tz_col_rule": "Resumen de Regla de Predicción",
     "tz_m_first": "Primer Comercio",
@@ -83,7 +83,9 @@
     "check": "Verificar",
     "real_badge": "REAL",
     "bridge_badge": "PUENTE",
-    "missing_data_warn": "⚠️ <b>¡Faltan datos originales!</b> Prediciendo regla. No hay datos en "
+    "missing_data_warn": "⚠️ <b>¡Faltan datos originales!</b> Prediciendo regla. No hay datos en"
   },
-  "other_languages_placeholder": "🌐 Otros idiomas"
+  "other_languages_placeholder": "🌐 Otros idiomas",
+  "default_baseline_summary": "Al usar datos base predeterminados: La aplicación obtiene el conjunto de datos estándar más reciente desde el origen remoto; si está sin conexión o no disponible, recurre a archivos CSV locales, normaliza las zonas horarias y elimina las filas duplicadas.",
+  "default_loader_summary": "Resumen de carga de datos: Analiza archivos CSV válidos, busca actualizaciones, combina registros y elimina duplicados antes de la predicción (con caché para recargas más rápidas)."
 }

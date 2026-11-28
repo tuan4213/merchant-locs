@@ -83,7 +83,9 @@
     "check": "Tala",
     "real_badge": "SOLO",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Bikolo ya liboso ezangi!</b> Kolakisa liboso ya mibeko. Makambo ezali te na "
+    "missing_data_warn": "⚠️ <b>Bikolo ya liboso ezangi!</b> Kolakisa liboso ya mibeko. Makambo ezali te na"
   },
-  "other_languages_placeholder": "🌐 Mingomba misusu"
+  "other_languages_placeholder": "🌐 Mingomba misusu",
+  "default_baseline_summary": "Ntango ozali kosalela data ya baseline ya liboso: App ezwaka dataset ya sika ya standard uta na esika ya mosika; soki ezali offline to ezali te, ezongaka na ba-fichier CSV ya local, ezali konormaliza ba-timezone, mpe elongolaka ba-ligne oyo ezongani.",
+  "default_loader_summary": "Na mokuse ya kozongisa data: Ezali kotala ba-fichier CSV ya malamu, ezali kosehla soki ezali na sika, ezali kosangisa ba-enregistrement, mpe elongolaka ba-entrée oyo ezongani liboso ya kosakola (na caching mpo na kozongisa nokinoki)."
 }

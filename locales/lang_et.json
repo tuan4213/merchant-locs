@@ -15,11 +15,11 @@
     "use_default": "📚 Kasuta vaikimisi põhiandmeid",
     "slider_label": "🕰️ Ajarännak (päevades)",
     "reset_time_travel": "🔄 Lähtesta ajarännak",
-    "upload_hint": "👆 Alustamiseks laadi üles CSV",
+    "upload_hint": "👆 Alustamiseks laadi CSV üles",
     "success": "✅ Töödeldud: {parts}",
     "failed": "❌ Töötlemine ebaõnnestus",
     "part_default": "{n} põhiandmed",
-    "part_upload": "{n} üleslaaditud faili",
+    "part_upload": "{n} faili üles laaditud",
     "gap_warning": "⚠️ **Andmetepuuduse hoiatus:** Tuvastati **{n}** puuduvat pesa.",
     "gap_detail_btn": "🔍 Üksikasjad",
     "gap_list_title": "**Viimased puuduvad pesad:**",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Vahemiku tähis",
     "tz_col_vn": "VN aeg (UTC+7)",
     "tz_col_target": "UTC{tz_str} aeg ja päeva nihe",
-    "time_machine_guide": "🕰️ Ajamasin: Nihuta päevi liuguril, et uurida mineviku või tuleviku andmeid/ennustusi, võrrelda ajalugu ja simuleerida stsenaariume. Ainult vaatamiseks.",
+    "time_machine_guide": "🕰️ Time Machine (Ajarännak): Liiguta liugurit päevades tagasi või edasi, et näha mineviku või tuleviku andmeid/prognoose, võrrelda ajalugu ja simuleerida stsenaariume. Muudab ainult vaatenurka, ei muuda algandmeid.",
     "tz_col_merchant": "Kaupmees",
     "tz_col_rule": "Ennustusreegli kokkuvõte",
     "tz_m_first": "Esimene kaupmees",
@@ -83,7 +83,9 @@
     "check": "Kontrolli",
     "real_badge": "TEGELIK",
     "bridge_badge": "SILD",
-    "missing_data_warn": "⚠️ <b>Algandmed puuduvad!</b> Reegli ennustamine. Andmed puuduvad: "
+    "missing_data_warn": "⚠️ <b>Algandmed puuduvad!</b> Reegli ennustamine. Andmed puuduvad:"
   },
-  "other_languages_placeholder": "🌐 Muud keeled"
+  "other_languages_placeholder": "🌐 Muud keeled",
+  "default_baseline_summary": "Vaikimisi lähteandmete kasutamisel: Rakendus toob kaugallikast uusima standardse andmestiku; võrguühenduseta või kättesaamatuse korral varundab kohalikele CSV-failidele, normaliseerib ajavööndid ja eemaldab dubleerivad read.",
+  "default_loader_summary": "Andmete laadimise kokkuvõte: Skannib kehtivaid CSV-faile, kontrollib uuendusi, ühendab kirjed ja eemaldab duplikaadid enne prognoosimist (vahemäluga kiiremaks uuesti laadimiseks)."
 }

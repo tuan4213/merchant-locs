@@ -11,15 +11,15 @@
     "no_default": "ℹ️ Tåya' dåton fondos predeterminado",
     "no_valid": "⚠️ Tåya' linea dåto na mankabales",
     "read_error": "⚠️ Lachi gi manaitai dåto: `{e}`",
-    "uploader": "Na'karga i CSV",
+    "uploader": "Uploader CSV",
     "use_default": "📚 Usa i dåton fondos predeterminado",
     "slider_label": "🕰️ Viahen tiempo (dias)",
     "reset_time_travel": "🔄 Na'talo i viahen tiempo",
-    "upload_hint": "👆 Na'karga i CSV para un tutuhon",
+    "upload_hint": "👆 Uploader CSV para u tulaika",
     "success": "✅ Mafa'tinas: {parts}",
     "failed": "❌ Mafa'tinas lachi",
     "part_default": "{n} dåton fondos",
-    "part_upload": "{n} atkibo na'karga",
+    "part_upload": "{n} files uploaded",
     "gap_warning": "⚠️ **Aviso fultan dåto:** Masodda' **{n}** slot fultan.",
     "gap_detail_btn": "🔍 Detatye",
     "gap_list_title": "**I slot fultan mas recent:**",
@@ -51,19 +51,19 @@
     "tz_col_slot": "Kordinå di slot",
     "tz_col_vn": "Tiempun VN (UTC+7)",
     "tz_col_target": "Tiempun UTC{tz_str} yan Kámbion Dies",
-    "time_machine_guide": "🕰️ Mákinan Tiempu: Na'la'la'i i dies para atras pat para guå'alu para unli'e' i datos.",
-    "tz_col_merchant": "Merchant",
+    "time_machine_guide": "🕰️ Time Machine (Biahi tiempu): Chule' i slider tatti pat mo'na gi ha'åni para un li'e' i datos/prediksión gi i tatti pat gi i mafuturu, kompara i istoria yan simuha i esenáriu. Ha' na'a-tulaika i linan-mata, ti ha' na'a-tulaika i orihinát na datos.",
+    "tz_col_merchant": "Kometsiånte",
     "tz_col_rule": "Resumen Reglen Prediksion",
     "tz_m_first": "Minu Merchant",
-    "tz_m_second": "Merchant 2",
-    "tz_m_third": "Merchant 3",
+    "tz_m_second": "Kometsiånte 2",
+    "tz_m_third": "Kometsiånte 3",
     "tz_m_last": "Påhestte Merchant",
     "tz_day_prev": "Dies antes",
     "tz_day_same": "Mayåni dies",
     "tz_day_next": "Dies despues",
-    "tz_rule_first": "04:00 VN base: prefers actual data, checks phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; on gaps 16 / 116 / 132 or cycle 1072 uses k*116 + p*16 across k, p to match phase, filling gaps forward if missing.",
-    "tz_rule_mid": "Defaults to 119 rhythm (k*119 + jitter); when gap is 16 / 116 / 132 or hits cycle 1072 (14-step pattern), uses k*116 + p*16 across k, p to shift into the matching Phase A (A4 / A3).",
-    "tz_rule_last": "Wraps along 119 rhythm (k*119 + jitter); on gaps 16 / 116 / 132 or cycle 1072 (k*116 + p*16 across k, p), favors adjusted phase A2 / C7 and falls back when data is missing."
+    "tz_rule_first": "04:00 VN: chule' i orihinát na datos, aligao k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter gi k, p; nu gap 16 / 116 / 132 pat 1072, aligao k*116 + p*16 gi k, p.",
+    "tz_rule_mid": "119 (k*119 + jitter); nu gap 16 / 116 / 132 pat 1072, chule' k*116 + p*16 gi k, p para phase A (A4 / A3).",
+    "tz_rule_last": "119 (k*119 + jitter); nu gap 16 / 116 / 132 pat 1072 (k*116 + p*16 gi k, p), chule' phase A2 / C7."
   },
   "widget": {
     "title": "Sagon i Merchant",
@@ -83,7 +83,9 @@
     "check": "Chagui",
     "real_badge": "MAGÅHET",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Fultan i dåton orijen!</b> Profecia ley. Tåya' dåto gi "
+    "missing_data_warn": "⚠️ <b>Fultan i dåton orijen!</b> Profecia ley. Tåya' dåto gi"
   },
-  "other_languages_placeholder": "🌐 Otro na lengguåhe"
+  "other_languages_placeholder": "🌐 Otro na lengguåhe",
+  "default_baseline_summary": "Gi uusan baseline na datos: i app u tulaika i maseha na datos ginen i source ginen i lago'; yanggen offline pat tai nina'na', u tulaika i orihinat na CSV files, normalisa i timezone yan dagi i duplicados.",
+  "default_loader_summary": "Tulaika i ma'gas na datos: tulaika i maseha na CSV files, chek i tinilaika, dagi i records, yan normalisa i entries para i model (gupu' i cache para u seso u karga)."
 }

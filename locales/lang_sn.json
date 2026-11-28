@@ -83,7 +83,9 @@
     "check": "Tora tariso",
     "real_badge": "CHAIYO",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Data repakutanga riri kushayikwa!</b> Kufembera mitemo. Hapana data pa "
+    "missing_data_warn": "⚠️ <b>Data repakutanga riri kushayikwa!</b> Kufembera mitemo. Hapana data pa"
   },
-  "other_languages_placeholder": "🌐 Mimwe mitauro"
+  "other_languages_placeholder": "🌐 Mimwe mitauro",
+  "default_baseline_summary": "Paunoshandisa default baseline data: App inatora dataset nyowani kubva kure; kana iri offline kana isipo, inodzokera kumafaira eCSV emunharaunda, inogadzirisa matunzwe enguva, uye inobvisa mitsara inodzokororwa.",
+  "default_loader_summary": "Pfupiso yekodha data: Inotarisa mafaira eCSV anoshanda, inotarisa zvitsva, inobatanidza zvinyorwa, uye inobvisa zvakadzokororwa pamberi pezviratidzo (ine caching yekurodha nekukurumidza)."
 }

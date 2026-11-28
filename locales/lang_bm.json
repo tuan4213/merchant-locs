@@ -11,15 +11,15 @@
     "no_default": "ℹ️ Kɛnɛko ʒɛnkɛri ma sɔrɔ fɔlɔ",
     "no_valid": "⚠️ Baaradafe sira kelen si ma sɔrɔ ka ɲi",
     "read_error": "⚠️ Kɛnɛko kalan nalenna: `{e}`",
-    "uploader": "CSV filɛ don ka yira",
+    "uploader": "CSV donni",
     "use_default": "📚 Kɛnɛko ʒɛnkɛri nɔgɔman baara kɛ",
     "slider_label": "🕰️ Waati taama (tile)",
     "reset_time_travel": "🔄 Waati taama sigicogo segina kɔ fɔlɔ",
-    "upload_hint": "👆 CSV filɛ don ka yira walasa ka daminɛ",
+    "upload_hint": "👆 CSV donni kɔsebe sɔrɔ dɔgɔtɔ",
     "success": "✅ Sɛgɛsɛgɛlen: {parts}",
     "failed": "❌ Sɛgɛsɛgɛli ma nɔgɔ",
     "part_default": "{n} kɛnɛko ʒɛnkɛri",
-    "part_upload": "{n} filɛ donnen",
+    "part_upload": "{n} kisɔ rɔ yɔrɔ dɔgɔtɔ",
     "gap_warning": "⚠️ **Kɛnɛko teliya kɔlɔsili:** Sɔrɔnna **{n}** bɔnyɔrɔ tɛ yen.",
     "gap_detail_btn": "🔍 Kɔlɔsili caman",
     "gap_list_title": "**Bɔnyɔrɔ minnu tɛ yen kɔni kɔni:**",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Tile-kɛnɛ tɔgɔlɔ",
     "tz_col_vn": "VN Lugue (UTC+7)",
     "tz_col_target": "UTC{tz_str} Lugue & Tile Yɛlɛma",
-    "time_machine_guide": "🕰️ Lugue Kɔnɔko: Tile kɔ fɛ walima ka taa ɲɛ slider kan walasa ka kɔnɔko kɔlɔsi, ka kɛɲɛ.",
+    "time_machine_guide": "🕰️ Time Machine (Waati taama): Yɛlɛma slidɛr ka taa kɔfɛ walasa ka taa ɲɛ tilew la ka data/jɔyɔrɔw lajɛ kɔrɔ walasa ka taa ɲɛ, ka taarikuw suma ani ka kɛlɛw kɛ. A bɛ yɛlɛma fɔlɔ kɛ, a tɛ asali data yɛlɛma.",
     "tz_col_merchant": "Marisi",
     "tz_col_rule": "Segin kɔnɔko latigɛ",
     "tz_m_first": "Merchant Fɔlɔ",
@@ -85,5 +85,7 @@
     "bridge_badge": "BRIDGE",
     "missing_data_warn": "⚠️ <b>Jɛgɛ lamini teli ma bɛ!</b> Ka ɲɛfɛli don. Sɛbɛni tɛ yen"
   },
-  "other_languages_placeholder": "🌐 Kalan wɛrɛw"
+  "other_languages_placeholder": "🌐 Kalan wɛrɛw",
+  "default_baseline_summary": "Ni asali baseline kɔnɔkow bɔra: App bɔ fɔlɔ dɔgɔtɔ nɔgɔya kabɔ remote suruku dɔ la; ni a kɔnɔna bɔ dɔ walasa kɔnɔna tɔ bɔ, a bɔ kɔfɔ CSV files dɔgɔ, ka waati taama dɔgɔyailaw yɔrɔ kɔnɔ.",
+  "default_loader_summary": "Kisɔyailaw donni kɔnɔkow: A bɔ CSV kisɔ dɔgɔyailaw, ka yɔrɔkuraw dɔgɔ, ka donni dɔgɔyailaw suma, ka dɔgɔyailaw kɔrɔ fɔlɔ kɔnɔ lɔgɔkun dɔ kɔfɔ (wetem caching kɔsebe donni lajɔ dɔ kɔfɔ)."
 }

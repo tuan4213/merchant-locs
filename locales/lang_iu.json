@@ -47,23 +47,23 @@
     "err_widget_missing": "⚠️ `widget_template.html` ᐱᑕᖃᙱᑦᑐᖅ.",
     "err_lang_files": "⚠️ ᐅᖃᐅᓯᖅ ᓇᓕᐊᒃ ᑕᒻᒪᕐᓂᖅ:",
     "csv_logic_cols_html": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">CSV Logic ᑐᑭᖏᑦ:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID — slot-ᒧᑦ ᐊᑐᖅᑕᐅᙱᑦᑐᖅ)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(6h slot ᓯᖃᓐᓃᑦ)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(ᐃᓗᓕᖏᑦ)</span></span></div>",
-    "tz_milestone_guide": "Timezone & conversion (UTC{tz_str}): Slider adjusts display timezone; shifting UTC may move a merchant into the previous or next day.",
+    "tz_milestone_guide": "ᓯᕿᙳᔭᐅᑉ ᐃᓂᖓ & ᐋᖅᑭᒋᐊᕈᑎ (UTC{tz_str}): Slider-ᒧᑦ ᐋᖅᑭᒋᐊᖅᑕᐅᓲᖅ ᑕᑯᒃᓴᐅᔪᖅ ᓯᕿᙳᔭᐅᑉ ᐃᓂᖓ; UTC ᓅᑕᐅᑎᓪᓗᒍ merchant ᓅᑐᐃᓐᓇᕆᐊᓕᒃ ᓯᕗᓂᐊᓂ ᐅᕝᕙᓘᓐᓃᑦ ᑐᒡᓕᐊᓄᑦ ᐅᓪᓗᕐᒧᑦ.",
     "tz_col_slot": "Slot milestone",
-    "tz_col_vn": "VN Time (UTC+7)",
-    "tz_col_target": "UTC{tz_str} Time & Day Shift",
-    "time_machine_guide": "🕰️ Time Machine: Shift days backward or forward on the slider to inspect past or future data/predictions, compare history, and simulate scenarios. View-only; source data is untouched.",
+    "tz_col_vn": "VN ᓯᕿᙳᔭᖓ (UTC+7)",
+    "tz_col_target": "UTC{tz_str} ᓯᕿᙳᔭᖓ & ᐅᓪᓗᕐᒥᒃ ᓅᑦᑎᓂᖅ",
+    "time_machine_guide": "🕰️ Time Machine: ᐅᓪᓗᓂᒃ ᑭᖑᒧᑦ ᐅᕝᕙᓘᓐᓃᑦ ᓯᕗᒧᑦ ᓅᓪᓗᒋᑦ slider-ᒥ ᖃᐅᔨᓴᕐᓂᐊᕐᓗᒋᑦ ᐊᓂᒍᖅᑐᑦ ᐅᕝᕙᓘᓐᓃᑦ ᓯᕗᓂᒃᓴᒥ data/ᓇᓚᐅᑦᑖᕈᑏᑦ, ᐊᔾᔨᒌᙱᓐᓂᖏᓐᓂᒃ ᖃᐅᔨᓴᕐᓗᒋᑦ, ᐊᒻᒪ ᐊᑐᖅᑐᙳᐊᕐᓗᒋᑦ. ᑕᑯᒃᓴᑐᐃᓐᓇᖅ; ᐱᒋᐊᕐᕕᖓᑕ data-ᖏᑦ ᐊᓯᔾᔨᙱᑦᑐᑦ.",
     "tz_col_merchant": "Merchant",
-    "tz_col_rule": "Prediction Rule Summary",
-    "tz_m_first": "First Merchant",
+    "tz_col_rule": "ᓇᓚᐅᑦᑖᕈᑎᑦ ᒪᓕᒐᖏᑦᑕ ᓇᐃᓈᕈᑎᖓ",
+    "tz_m_first": "ᓯᕗᓪᓕᖅ Merchant",
     "tz_m_second": "Merchant 2",
     "tz_m_third": "Merchant 3",
-    "tz_m_last": "Last Merchant",
-    "tz_day_prev": "Prev day",
-    "tz_day_same": "Same day",
-    "tz_day_next": "Next day",
-    "tz_rule_first": "04:00 VN base: prefers actual data, checks phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; on gaps 16 / 116 / 132 or cycle 1072 uses k*116 + p*16 across k, p to match phase, filling gaps forward if missing.",
-    "tz_rule_mid": "Defaults to 119 rhythm (k*119 + jitter); when gap is 16 / 116 / 132 or hits cycle 1072 (14-step pattern), uses k*116 + p*16 across k, p to shift into the matching Phase A (A4 / A3).",
-    "tz_rule_last": "Wraps along 119 rhythm (k*119 + jitter); on gaps 16 / 116 / 132 or cycle 1072 (k*116 + p*16 across k, p), favors adjusted phase A2 / C7 and falls back when data is missing."
+    "tz_m_last": "ᑭᖑᓪᓕᖅᐹᖅ Merchant",
+    "tz_day_prev": "ᓯᕗᓂᐊᓂ ᐅᓪᓗᖅ",
+    "tz_day_same": "ᑕᕝᕙᓂᑦᓴᐃᓐᓇᖅ ᐅᓪᓗᕐᒥ",
+    "tz_day_next": "ᑐᒡᓕᐊ ᐅᓪᓗᖅ",
+    "tz_rule_first": "04:00 VN base: ᐱᔪᒪᓂᖅᓴᐅᔪᖅ actual data-ᒥᒃ, ᖃᐅᔨᓴᖅᑐᖅ phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; gap-ᓂ 16 / 116 / 132 ᐅᕝᕙᓘᓐᓃᑦ cycle 1072 ᐊᑐᖃᑦᑕᖅᑐᖅ k*116 + p*16 across k, p ᓈᒻᒪᓕᖅᑎᓪᓗᒍ phase, gaps ᓯᕗᒧᑦ ᑕᑕᑎᕐᓗᒋᑦ ᐱᑕᖃᙱᑉᐸᑦ.",
+    "tz_rule_mid": "ᑐᙵᕕᖃᐃᓐᓇᖅᑐᖅ 119 rhythm (k*119 + jitter); gap 16 / 116 / 132-ᖑᑎᓪᓗᒍ ᐅᕝᕙᓘᓐᓃᑦ cycle 1072 (14-step pattern) ᑎᑭᑉᐸᑦ, ᐊᑐᖃᑦᑕᖅᑐᖅ k*116 + p*16 across k, p ᓅᖁᓪᓗᒍ ᓈᒻᒪᒃᑐᒧᑦ Phase A (A4 / A3).",
+    "tz_rule_last": "119 rhythm (k*119 + jitter) ᒪᓕᒃᖢᒍ; gaps 16 / 116 / 132 ᐅᕝᕙᓘᓐᓃᑦ cycle 1072 (k*116 + p*16 across k, p)-ᒥ, ᐱᔪᒪᓂᖅᓴᐅᔪᖅ ᐋᖅᑭᒋᐊᖅᓯᒪᔪᒥᒃ phase A2 / C7 ᐊᒻᒪ ᐅᑎᕐᕕᖃᕐᓗᓂ data ᐱᑕᖃᙱᑉᐸᑦ."
   },
   "widget": {
     "title": "Merchant ᓇᔪᒐᖓ",
@@ -83,7 +83,9 @@
     "check": "ᖃᐅᔨᓴᕐᓗᒍ",
     "real_badge": "PIVIQ",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>ᖃᐅᔨᒪᔾᔪᑎᑦ ᐱᑕᖃᙱᑦᑐᑦ!</b> ᓇᓚᐅᑦᑖᕈᑎ. Data ᐱᑕᖃᙱᑦᑐᖅ "
+    "missing_data_warn": "⚠️ <b>ᖃᐅᔨᒪᔾᔪᑎᑦ ᐱᑕᖃᙱᑦᑐᑦ!</b> ᓇᓚᐅᑦᑖᕈᑎ. Data ᐱᑕᖃᙱᑦᑐᖅ"
   },
-  "other_languages_placeholder": "🌐 ᐅᖃᐅᓰᑦ ᐊᖏᔪᖅ ᐅᖃᐅᓰᑦ"
+  "other_languages_placeholder": "🌐 ᐅᖃᐅᓰᑦ ᐊᖏᔪᖅ ᐅᖃᐅᓰᑦ",
+  "default_baseline_summary": "ᐊᑐᖅᑎᓪᓗᒍ ᐱᒋᐊᕐᕕᒋᔭᖓᓐᓂ ᑐᓴᒐᒃᓴᓂᒃ: ᐱᓕᕆᔾᔪᑎ ᐊᐃᕙᖅᑐᖅ ᓄᑖᕐᓂᖅᐸᓂᒃ ᐱᖁᑎᓂᒃ ᐅᖓᓯᒃᑐᒥᑦ ᐱភᐅᖅᑕᐅᔪᓂᑦ; ᐊᑐᖅᑕᐅᔪᓐᓃᕈᓂ ᐱᔪᓐᓇᖏᒃᐸᓪᓘᓐᓃᑦ, ᐅᑎᖅᑐᖅ ᓄᓇᒥᑦ CSV ᒪᓂᕋᐅᑎᓂᑦ, ᐃᑲᐅᕐᓂᖏᑦ ᐋᖅᑭᒃᓱᖅᐸᓪᓗᓂᒋᑦ, ᐊᒻᒪᓗ ᒪᓕᒐᖃᕐᕕᖕᓂ ᐊᔾᔨᒋᔭᐅᔪᓂᑦ ᑭᖑᑉᐱᐊᖅᓯᓂᕐᓂᑦ.",
+  "default_loader_summary": "ᑐᓴᒐᒃᓴᐃᑦ ᐃᓕᔭᐅᓂᖏᓐᓄᑦ ᓇᐃᓈᕈᑎ: ᖃᐅᔨᓴᖅᑐᑦ ᐊᑐᕈᓐᓇᖅᑐᓂᒃ CSV ᒪᓂᕋᐅᑎᓂᑦ, ᖃᐅᔨᓴᖅᑐᑦ ᓄᑖᓂᒃ, ᑲᑎᑎᑦᑎᕙᒃᑐᑦ ᑎᑎᕋᖅᓯᒪᔪᓂᑦ, ᐊᒻᒪᓗ ᐊᔾᔨᒌᖏᓐᓂᖅᓴᓂᑦ ᐃᓱᒪᒋᔭᐅᔪᓂᑦ ᓯᕗᓂᐊᓂ ᓂᕆᐅᖕᓂᕐᒧᑦ (ᐸᓗᒃᑕᐅᓯᒪᔪᓂᑦ ᓱᑲᓐᓂᖅᓴᒧᑦ ᐅᑎᖅᑎᑦᑎᓂᕐᒧᑦ)."
 }

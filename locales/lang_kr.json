@@ -83,7 +83,9 @@
     "check": "Koro",
     "real_badge": "JIRE",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Jire bayan bazine!</b> Lamar shimro. Na shimro bayan ba "
+    "missing_data_warn": "⚠️ <b>Jire bayan bazine!</b> Lamar shimro. Na shimro bayan ba"
   },
-  "other_languages_placeholder": "🌐 Suru gade"
+  "other_languages_placeholder": "🌐 Suru gade",
+  "default_baseline_summary": "Default baseline data nәrokko: App shәl sәrvәro rәmoti souroroko shәti standard dataset kolro; offline dәwo unavailabli dәwo, local CSV kolro togi, timezone kolro normalizes kuro, row kolro deduplicates kuro.",
+  "default_loader_summary": "Data loading summary: Valid CSV kolro scans kuro, updates checks kuro, records merges kuro, prediction yәrwo entry kolro deduplicates kuro (faster reloads yәrwo caching nәrshi)."
 }

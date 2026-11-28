@@ -11,15 +11,15 @@
     "no_default": "ℹ️ Non hai datos de fondo",
     "no_valid": "⚠️ Non hai liñas de datos válidas",
     "read_error": "⚠️ Erro ao ler os datos: `{e}`",
-    "uploader": "Cargar CSV",
+    "uploader": "Subir CSV",
     "use_default": "📚 Usar os datos de fondo predeterminados",
     "slider_label": "🕰️ Viaxe no tempo (días)",
     "reset_time_travel": "🔄 Restablecer a viaxe no tempo",
-    "upload_hint": "👆 Cargue un CSV para comezar",
+    "upload_hint": "👆 Sube un CSV para comezar",
     "success": "✅ Procesado: {parts}",
     "failed": "❌ O procesamento fallou",
     "part_default": "{n} datos de fondo",
-    "part_upload": "{n} ficheiro/s cargado/s",
+    "part_upload": "{n} ficheiros subidos",
     "gap_warning": "⚠️ **Aviso de datos faltantes:** Detectáronse **{n}** intervalos faltantes.",
     "gap_detail_btn": "🔍 Detalles",
     "gap_list_title": "**Últimos intervalos faltantes:**",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Fito do slot",
     "tz_col_vn": "Hora VN (UTC+7)",
     "tz_col_target": "Hora UTC{tz_str} e Cambio de Día",
-    "time_machine_guide": "🕰️ Máquina do tempo: Despraza días cara atrás ou adiante para inspeccionar datos/predicións pasadas ou futuras, comparar historial e simular escenarios. Só lectura; os datos intactos.",
+    "time_machine_guide": "🕰️ Time Machine (Viaxe no tempo): Move o control deslizante cara atrás ou cara adiante en días para ver datos/predicións do pasado ou do futuro, comparar o historial e simular escenarios. Só cambia a vista, non modifica os datos orixinais.",
     "tz_col_merchant": "Comerciante",
     "tz_col_rule": "Resumo da Regra de Predición",
     "tz_m_first": "Primeiro Comerciante",
@@ -85,5 +85,7 @@
     "bridge_badge": "PONTE",
     "missing_data_warn": "⚠️ <b>Faltan os datos orixinais!</b> Predicindo o patrón. Non hai datos en"
   },
-  "other_languages_placeholder": "🌐 Outras linguas"
+  "other_languages_placeholder": "🌐 Outras linguas",
+  "default_baseline_summary": "Ao usar datos base predeterminados: A aplicación obtén o conxunto de datos estándar máis recente dende a fonte remota; se está sen conexión ou non dispoñible, volve aos ficheiros CSV locais, normaliza os fusos horarios e elimina as filas duplicadas.",
+  "default_loader_summary": "Resumo de carga de datos: Escanea ficheiros CSV válidos, comproba actualizacións, combina rexistros e elimina duplicados antes da predición (con caché para recargas máis rápidas)."
 }

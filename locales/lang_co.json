@@ -15,7 +15,7 @@
     "use_default": "📚 Aduprà i dati predefiniti",
     "slider_label": "🕰️ Viaghju in u tempu (ghjorni)",
     "reset_time_travel": "🔄 Rimette in pusizione u viaghju in u tempu",
-    "upload_hint": "👆 Caricà un CSV per cumincià",
+    "upload_hint": "👆 Caricate CSV per principià",
     "success": "✅ Trattatu: {parts}",
     "failed": "❌ Trattamentu fallitu",
     "part_default": "{n} dati di fondu",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 TRANS staticu sovrascrittu",
     "trans_using_static": "✅ Aduprà TRANS staticu",
     "trans_scanned_caption": "📥 Scansionati: **{used}** slot (richiesti: {req})",
-    "trans_train_test": "📊 Addestramentu: {train} | Test: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Mudificà u cuntenutu:",
     "err_widget_missing": "⚠️ `widget_template.html` micca truvatu.",
     "err_lang_files": "⚠️ Errore di schedariu di lingua:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Puntu di riferimentu di u slot",
     "tz_col_vn": "Ora VN (UTC+7)",
     "tz_col_target": "Ora UTC{tz_str} & Cambiu",
-    "time_machine_guide": "🕰️ Macchina di u Tempu: Spustate i ghjorni per verificà dati passati/futuri è simulà scenarii. Solu vista.",
+    "time_machine_guide": "🕰️ Time Machine (Viaghju in u tempu): Sposta u cursore in daretu o in avanti in ghjorni per vede i dati/previsioni in u passatu o in l'avvene, paragunà a storia è simulà scenarii. Cambia solu a vista, ùn mudifica micca i dati originali.",
     "tz_col_merchant": "Cummerciante",
     "tz_col_rule": "Summari di a regula",
     "tz_m_first": "Primu Cummerciante",
@@ -83,7 +83,9 @@
     "check": "Verificà",
     "real_badge": "REALE",
     "bridge_badge": "PONTE",
-    "missing_data_warn": "⚠️ <b>Dati originali mancanti!</b> Predizione di mudellu. Nisun datu à "
+    "missing_data_warn": "⚠️ <b>Dati originali mancanti!</b> Predizione di mudellu. Nisun datu à"
   },
-  "other_languages_placeholder": "🌐 Altre lingue"
+  "other_languages_placeholder": "🌐 Altre lingue",
+  "default_baseline_summary": "Quandu si usanu dati di basa per difettu: L'applicazione piglia l'ultimu inseme di dati standard da a surgente remota; s'ellu hè fora linea o micca dispunibule, vultà à i schedarii CSV lucali, nurmalizeghja i fusi urarii è caccià i righji duppiati.",
+  "default_loader_summary": "Riassuntu di caricamentu di dati: Scansa i schedarii CSV validi, verificate l'aghjurnamenti, unisce i righistri è caccià i duppiati prima di a previsione (cù cache per ricaricà più prestu)."
 }

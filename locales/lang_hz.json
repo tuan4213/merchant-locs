@@ -47,23 +47,23 @@
     "err_widget_missing": "⚠️ Kapena `widget_template.html`.",
     "err_lang_files": "⚠️ Ondando yofuto yoruzo:",
     "csv_logic_cols_html": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">CSV logic columns:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake IDinga — kapena okulongisa cycle/slot)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(oruveze rwoslot 6h)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(pattern/ozonyama)</span></span></div>",
-    "tz_milestone_guide": "Timezone & conversion (UTC{tz_str}): Slider adjusts display timezone; shifting UTC may move a merchant into the previous or next day.",
+    "tz_milestone_guide": "Oruveze rwotjiwondo & okupindurura (UTC{tz_str}): Slider i rundurura oruveze rwokutara; okupindura UTC maku yenene okutwara omunangeshefa meyuva ra kapita poo erikwavo.",
     "tz_col_slot": "Slot milestone",
-    "tz_col_vn": "VN Time (UTC+7)",
-    "tz_col_target": "UTC{tz_str} Time & Day Shift",
-    "time_machine_guide": "🕰️ Time Machine: Shift days backward or forward on the slider to inspect past or future data/predictions, compare history, and simulate scenarios. View-only; source data is untouched.",
-    "tz_col_merchant": "Merchant",
-    "tz_col_rule": "Prediction Rule Summary",
-    "tz_m_first": "First Merchant",
-    "tz_m_second": "Merchant 2",
-    "tz_m_third": "Merchant 3",
-    "tz_m_last": "Last Merchant",
-    "tz_day_prev": "Prev day",
-    "tz_day_same": "Same day",
-    "tz_day_next": "Next day",
-    "tz_rule_first": "04:00 VN base: prefers actual data, checks phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; on gaps 16 / 116 / 132 or cycle 1072 uses k*116 + p*16 across k, p to match phase, filling gaps forward if missing.",
-    "tz_rule_mid": "Defaults to 119 rhythm (k*119 + jitter); when gap is 16 / 116 / 132 or hits cycle 1072 (14-step pattern), uses k*116 + p*16 across k, p to shift into the matching Phase A (A4 / A3).",
-    "tz_rule_last": "Wraps along 119 rhythm (k*119 + jitter); on gaps 16 / 116 / 132 or cycle 1072 (k*116 + p*16 across k, p), favors adjusted phase A2 / C7 and falls back when data is missing."
+    "tz_col_vn": "Oruveze rwa VN (UTC+7)",
+    "tz_col_target": "Oruveze rwa UTC{tz_str} & Okupindura Eyuva",
+    "time_machine_guide": "🕰️ Time Machine: Pindura omayuva kongotwe poo komurungu ko slider okutarurura oviungura/omanangero vya kapita poo vyokomurungu, sasaneka ehungi, na okupingisa ovitjitwa. Okutara uriri; oviungura vyopotendero kavya tunduuwa.",
+    "tz_col_merchant": "Omunangeshefa",
+    "tz_col_rule": "Esupipisi ryoMurari wOmanangero",
+    "tz_m_first": "Omunangeshefa Omutenga",
+    "tz_m_second": "Omunangeshefa 2",
+    "tz_m_third": "Omunangeshefa 3",
+    "tz_m_last": "Omunangeshefa wOsene",
+    "tz_day_prev": "Eyuva ra kapita",
+    "tz_day_same": "Eyuva otjimwe",
+    "tz_day_next": "Eyuva eriyere",
+    "tz_rule_first": "04:00 VN base: vanga oviungura vyatjiri, tara phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter pokati ka k, p; komikwezu 16 / 116 / 132 poo cycle 1072 ungurisa k*116 + p*16 pokati ka k, p okusasaneka phase, okuzuvira omikwezu komurungu tji vi ri po ahie.",
+    "tz_rule_mid": "Ungurisa 119 rhythm (k*119 + jitter); tji pe nomukwezu wa 16 / 116 / 132 poo tji ya vaza cycle 1072 (otjihorera tjomikambo 14), ungurisa k*116 + p*16 pokati ka k, p okupindura me Phase A ya sasanene (A4 / A3).",
+    "tz_rule_last": "Kondoroka pamwe na 119 rhythm (k*119 + jitter); komikwezu 16 / 116 / 132 poo cycle 1072 (k*116 + p*16 pokati ka k, p), vanga phase A2 / C7 ya rundururwa nu koka kongotwe tji ku hena oviungura."
   },
   "widget": {
     "title": "Omuendjo gwaMerchant",
@@ -83,7 +83,9 @@
     "check": "Tala",
     "real_badge": "OMBWA",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Omahongero wombo mamazire!</b> Okusoka pattern. Kapena omahongero pa "
+    "missing_data_warn": "⚠️ <b>Omahongero wombo mamazire!</b> Okusoka pattern. Kapena omahongero pa"
   },
-  "other_languages_placeholder": "🌐 Omiraka jo"
+  "other_languages_placeholder": "🌐 Omiraka jo",
+  "default_baseline_summary": "Ngee tjiwa default baseline data: App mai eta latest standard dataset kure kure; oove kuna internet orueete, mai ririva local CSV files, mai nomalize-ia timezones, na mai deduplicate-ia rows.",
+  "default_loader_summary": "Data loading summary: Mai scan-ia valid CSV files, mai konoke updates, mai merge-ia records, na mai deduplicate-ia entries pwa prediction (na cache mu maito reloads)."
 }

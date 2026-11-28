@@ -83,7 +83,9 @@
     "check": "Qhaway",
     "real_badge": "CHIQAP",
     "bridge_badge": "CHAKA",
-    "missing_data_warn": "⚠️ <b>Qallariy datos pisichkan!</b> Kamachiy watuy. Mana datos kanchu "
+    "missing_data_warn": "⚠️ <b>Qallariy datos pisichkan!</b> Kamachiy watuy. Mana datos kanchu"
   },
-  "other_languages_placeholder": "🌐 Huk simikuna"
+  "other_languages_placeholder": "🌐 Huk simikuna",
+  "default_baseline_summary": "Sapaq baseline datata llamk'achispa: Appqa qhipaq kaq standard dataset nisqatam karumanta apamun; mana kachkaspaqa utaq mana tarikuspaqa, local CSV archivokunamanmi kutirin, tiempukunatataq allichan, chanta iskaychasqa filakunatapas qullunmi.",
+  "default_loader_summary": "Datakuna churasqamanta pisichay: Allin CSV archivokunatam qhawan, musuqchasqakunata maskan, registrokunatam huñun, chaymantataq mana iskaychasqa kananpaq ñawpaqman willaypaq qullun (cache nisqawanmi usqhaylla kutichinanpaq)."
 }

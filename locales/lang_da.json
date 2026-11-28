@@ -19,7 +19,7 @@
     "success": "✅ Behandlet: {parts}",
     "failed": "❌ Behandling mislykkedes",
     "part_default": "{n} baggrundsdata",
-    "part_upload": "{n} uploadede filer",
+    "part_upload": "{n} filer uploadet",
     "gap_warning": "⚠️ **Advarsel om manglende data:** Der blev fundet **{n}** manglende slots.",
     "gap_detail_btn": "🔍 Detaljer",
     "gap_list_title": "**Seneste manglende slots:**",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 Statisk TRANS er tilsidesat",
     "trans_using_static": "✅ Bruger statisk TRANS",
     "trans_scanned_caption": "📥 Scannet: **{used}** slots (krævet: {req})",
-    "trans_train_test": "📊 Træn: {train} | Test: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Rediger indhold:",
     "err_widget_missing": "⚠️ `widget_template.html` blev ikke fundet.",
     "err_lang_files": "⚠️ Sprogfilfejl:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Milepæl for tidsrum",
     "tz_col_vn": "VN-tid (UTC+7)",
     "tz_col_target": "UTC{tz_str} tid & skift",
-    "time_machine_guide": "🕰️ Tidsmaskine: Flyt dage frem eller tilbage for at inspicere data/forudsigelser og simulere scenarier. Kun visning.",
+    "time_machine_guide": "🕰️ Time Machine (Tidsrejse): Flyt skyderen bagud eller fremad i dage for at se data/forudsigelser i fortiden eller fremtiden, sammenligne historik og simulere scenarier. Ændrer kun visningen, ændrer ikke de oprindelige data.",
     "tz_col_merchant": "Forhandler",
     "tz_col_rule": "Regelresumé",
     "tz_m_first": "Første merchant",
@@ -77,13 +77,15 @@
     "src_bridge": "← bridge fra",
     "actual_hint": "Faktisk mønster fra CSV",
     "bridge_hint": "Forudsagt mønster (udfylder hul)",
-    "fallback": "Fallback",
+    "fallback": "Reserve",
     "reinforced": "Forstærket",
     "dup_hint": "Bekræftet af en anden kilde",
     "check": "Tjek",
     "real_badge": "FAKTISK",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Oprindelige data mangler!</b> Mønsterforudsigelse. Ingen data ved "
+    "missing_data_warn": "⚠️ <b>Oprindelige data mangler!</b> Mønsterforudsigelse. Ingen data ved"
   },
-  "other_languages_placeholder": "🌐 Andre sprog"
+  "other_languages_placeholder": "🌐 Andre sprog",
+  "default_baseline_summary": "Ved brug af standard basisdata: Appen henter det nyeste standarddatasæt fra fjernkilden; hvis den er offline eller utilgængelig, falder den tilbage til lokale CSV-filer, normaliserer tidszoner og fjerner dublerede rækker.",
+  "default_loader_summary": "Oversigt over dataindlæsning: Scanner gyldige CSV-filer, tjekker for opdateringer, fletter poster og fjerner dubletter før forudsigelse (med cache for hurtigere genindlæsning)."
 }

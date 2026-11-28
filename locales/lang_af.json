@@ -19,7 +19,7 @@
     "success": "✅ Verwerk: {parts}",
     "failed": "❌ Verwerking misluk",
     "part_default": "{n} basisdata",
-    "part_upload": "{n} opgelaaide lêers",
+    "part_upload": "{n} lêers opgelaai",
     "gap_warning": "⚠️ **Data-leemte waarskuwing:** **{n}** leemtes ontdek.",
     "gap_detail_btn": "🔍 Besonderhede",
     "gap_list_title": "**Onlangse ontbrekende gleuwe:**",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 Statiese TRANS is oorskryf",
     "trans_using_static": "✅ Gebruik statiese TRANS",
     "trans_scanned_caption": "📥 Geskandeer: **{used}** gleuwe (vereis: {req})",
-    "trans_train_test": "📊 Opleiding: {train} | Toets: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Wysig inhoud:",
     "err_widget_missing": "⚠️ `widget_template.html` nie gevind nie.",
     "err_lang_files": "⚠️ Taalvlêerfout:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Gleufmylpaal",
     "tz_col_vn": "VN-tyd (UTC+7)",
     "tz_col_target": "UTC{tz_str} Tyd & Dagverskuiwing",
-    "time_machine_guide": "🕰️ Tydmasjien: Skuif dae terug of vorentoe op die skyfie om data te inspekteer, geskiedenis te vergelyk en scenario's te simuleer. Slegs-lees; brondata is onaangeraak.",
+    "time_machine_guide": "🕰️ Time Machine (Tydreis): Skuif die skuifbalk terug of vorentoe in dae om data/voorspellings in die verlede of toekoms te sien, geskiedenis te vergelyk en scenario's te simuleer. Verander net die aansig, nie die oorspronklike data nie.",
     "tz_col_merchant": "Handelaar",
     "tz_col_rule": "Voorspellingsreël Opsomming",
     "tz_m_first": "Eerste Handelaar",
@@ -83,7 +83,9 @@
     "check": "Gaan na",
     "real_badge": "WERKLIK",
     "bridge_badge": "BRUG",
-    "missing_data_warn": "⚠️ <b>Oorspronklike data ontbreek!</b> Voorspel reëls. Geen data by "
+    "missing_data_warn": "⚠️ <b>Oorspronklike data ontbreek!</b> Voorspel reëls. Geen data by"
   },
-  "other_languages_placeholder": "🌐 Ander tale"
+  "other_languages_placeholder": "🌐 Ander tale",
+  "default_baseline_summary": "Wanneer verstek-basissetdata gebruik word: Die toepassing haal die nuutste standaarddatastel vanaf die afgeleë bron; indien vanlyn of onbeskikbaar, val dit terug op plaaslike CSV-lêers, normaliseer tydsones en verwyder duplikaatrye.",
+  "default_loader_summary": "Opsomming van datalading: Skandeer geldige CSV-lêers, kontroleer vir opdaterings, voeg rekords saam en verwyder duplikate voor voorspelling (met kasgeheue vir vinniger herlaai)."
 }

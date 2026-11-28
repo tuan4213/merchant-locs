@@ -19,7 +19,7 @@
     "success": "✅ An sarrafa: {parts}",
     "failed": "❌ Sarrafa ya gaza",
     "part_default": "{n} bayanan tushe",
-    "part_upload": "{n} fayilolin da aka loda",
+    "part_upload": "An loda fayiloli {n}",
     "gap_warning": "⚠️ **Gargaɗin rashin bayanai:** An gano gibba **{n}**.",
     "gap_detail_btn": "🔍 Cikakken bayani",
     "gap_list_title": "**Gibba mafi kusa da aka rasa:**",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Tunawa da rami",
     "tz_col_vn": "Lokacin VN (UTC+7)",
     "tz_col_target": "Lokacin UTC{tz_str} da Canjin Rana",
-    "time_machine_guide": "🕰️ Na'urar Lokaci: Matsar da kwanaki baya ko gaba don bincika bayanan da suka wuce ko na gaba, kwatanta tarihi, da gwada yanayi. Dubawa kawai; ba a taɓa asalin bayanai ba.",
+    "time_machine_guide": "🕰️ Time Machine (Tafiya cikin lokaci): Matsar da maɓallin zamewa baya ko gaba cikin kwanaki don ganin bayanai/hasashe na baya ko na gaba, kwatanta tarihi da kwaikwayon yanayi. Yana canza yanayin kallo ne kawai, ba ya canza ainihin bayanai.",
     "tz_col_merchant": "Dan kasuwa",
     "tz_col_rule": "Takaitaccen Dokar Hasashe",
     "tz_m_first": "Dan Kasuwa Na Farko",
@@ -83,7 +83,9 @@
     "check": "Bincika",
     "real_badge": "NA GASKIYA",
     "bridge_badge": "GADA",
-    "missing_data_warn": "⚠️ <b>Bayanai na asali sun ɓace!</b> Ana hasashen dokoki. Babu bayanai a "
+    "missing_data_warn": "⚠️ <b>Bayanai na asali sun ɓace!</b> Ana hasashen dokoki. Babu bayanai a"
   },
-  "other_languages_placeholder": "🌐 Sauran harsuna"
+  "other_languages_placeholder": "🌐 Sauran harsuna",
+  "default_baseline_summary": "Lokacin amfani da bayanan tushe na asali: Manhajjar tana ɗauko sabon tsarin bayanai daga tushen nesa; idan ba intanet ko ba a samu ba, tana komawa zuwa fayilolin CSV na gida, ta daidaita yankunan lokaci kuma tana cire layukan da suka maimaitu.",
+  "default_loader_summary": "Takaitaccen lodin bayanai: Yana bincika fayilolin CSV masu inganci, yana duba sabuntawa, yana haɗa bayanai kuma yana cire kwafi kafin hasashe (tare da cache don sake lodawa da sauri)."
 }

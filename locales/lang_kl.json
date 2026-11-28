@@ -83,7 +83,9 @@
     "check": "Misissoruk",
     "real_badge": "PIVIUSOQ",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Paasissutissat aallaqqaammut amigaatuupput!</b> Malittarisassat siulittorneqarput. Nassaassaangilaq ukunannga: "
+    "missing_data_warn": "⚠️ <b>Paasissutissat aallaqqaammut amigaatuupput!</b> Malittarisassat siulittorneqarput. Nassaassaangilaq ukunannga:"
   },
-  "other_languages_placeholder": "🌐 Oqaatsit allat"
+  "other_languages_placeholder": "🌐 Oqaatsit allat",
+  "default_baseline_summary": "Nalunaarsuutit tunngaviusut aallerfigalugit: App-ip peerutsiarsimasumik standardimik aallerpoq; nittartakkaniarpalluunniit imaluunniit piuminarani, local CSV-nik atorpoq, nalunaaquttap akunneri naleqqussarlugit, amalu kukkunerit peersarlugit.",
+  "default_loader_summary": "Nalunaarsuutit ikissutit: CSV pitsaasut misissorpai, nutaanik misissuisarluni, ataatsimoortitsisarluni, amalu kukkunerit peersarlugit siulittuutit sioqqullugit (cache atorlugu sukkasuumik nutarterfigineqarnissaa)."
 }

@@ -47,23 +47,23 @@
     "err_widget_missing": "⚠️ Kape na `widget_template.html`.",
     "err_lang_files": "⚠️ Eyono lyefaila lyelaka:",
     "csv_logic_cols_html": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">Omitwe dokutala CSV:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(Omuve woshi)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(Omuvalo)</span></span></div>",
-    "tz_milestone_guide": "Timezone & conversion (UTC{tz_str}): Slider adjusts display timezone; shifting UTC may move a merchant into the previous or next day.",
+    "tz_milestone_guide": "Omukunda wefimbo nelundululo (UTC{tz_str}): Oslider otai lundulula omukunda wefimbo woulikwa; okulundulula UTC otashi dulu okutwala omunangeshefa mefiku la pita ile olo tali landula.",
     "tz_col_slot": "Esiku lyoslot",
-    "tz_col_vn": "VN Time (UTC+7)",
-    "tz_col_target": "UTC{tz_str} Time & Day Shift",
-    "time_machine_guide": "🕰️ Time Machine: Shift days backward or forward on the slider to inspect past or future data/predictions, compare history, and simulate scenarios. View-only; source data is untouched.",
-    "tz_col_merchant": "Merchant",
-    "tz_col_rule": "Prediction Rule Summary",
-    "tz_m_first": "First Merchant",
-    "tz_m_second": "Merchant 2",
-    "tz_m_third": "Merchant 3",
-    "tz_m_last": "Last Merchant",
-    "tz_day_prev": "Prev day",
-    "tz_day_same": "Same day",
-    "tz_day_next": "Next day",
-    "tz_rule_first": "04:00 VN base: prefers actual data, checks phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; on gaps 16 / 116 / 132 or cycle 1072 uses k*116 + p*16 across k, p to match phase, filling gaps forward if missing.",
-    "tz_rule_mid": "Defaults to 119 rhythm (k*119 + jitter); when gap is 16 / 116 / 132 or hits cycle 1072 (14-step pattern), uses k*116 + p*16 across k, p to shift into the matching Phase A (A4 / A3).",
-    "tz_rule_last": "Wraps along 119 rhythm (k*119 + jitter); on gaps 16 / 116 / 132 or cycle 1072 (k*116 + p*16 across k, p), favors adjusted phase A2 / C7 and falls back when data is missing."
+    "tz_col_vn": "Efimbo laVN (UTC+7)",
+    "tz_col_target": "Efimbo laUTC{tz_str} nElundululo lEfiku",
+    "time_machine_guide": "🕰️ Time Machine: Shingifa omafiku konima ile komesho koslider opo u tale omauyelele/omaxunganeko akonima ile omonakwiiwa, faafanifa ehokololo, no kuhepaulula eenghalo. Ekutalo ashike; omauyelele opetameko inaa kwatwa.",
+    "tz_col_merchant": "Omunangeshefa",
+    "tz_col_rule": "Eshunimonima lOmhango yExunganeko",
+    "tz_m_first": "Omunangeshefa wOtete",
+    "tz_m_second": "Omunangeshefa 2",
+    "tz_m_third": "Omunangeshefa 3",
+    "tz_m_last": "Omunangeshefa wAxuuninwa",
+    "tz_day_prev": "Efiku la pita",
+    "tz_day_same": "Efiku olo tuu olo",
+    "tz_day_next": "Efiku tali landula",
+    "tz_rule_first": "04:00 VN base: oya hala unene omauyelele oashili, otai tale efimbo lo-phase & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter mwa k, p; pomwaka 16 / 116 / 132 ile ocycle 1072 otai longifa k*116 + p*16 mwa k, p okufaafana no-phase, tai yadifa eemwaka komesho ngeenge kaape na sha.",
+    "tz_rule_mid": "Otai tameke nomulandulafano wo-119 (k*119 + jitter); ngeenge omwaka ou li 16 / 116 / 132 ile wa hanga ocycle 1072 (omulandulafano weendjatu 14), otai longifa k*116 + p*16 mwa k, p okulundulukila moPhase A ya pama (A4 / A3).",
+    "tz_rule_last": "Otai dingilile nomulandulafano wo-119 (k*119 + jitter); pomwaka 16 / 116 / 132 ile ocycle 1072 (k*116 + p*16 mwa k, p), otai halelela Phase A2 / C7 ya wapalekwa no tai ningi efiloshisho ngeenge omauyelele a pumbwa."
   },
   "widget": {
     "title": "Endilo lyaOmerhali",
@@ -83,7 +83,9 @@
     "check": "Tala",
     "real_badge": "SHILI",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Ouyelele wopetulu owa kanena!</b> Omakwato gokugandja. Kape na ouyelele po "
+    "missing_data_warn": "⚠️ <b>Ouyelele wopetulu owa kanena!</b> Omakwato gokugandja. Kape na ouyelele po"
   },
-  "other_languages_placeholder": "🌐 Omalaka mamwe"
+  "other_languages_placeholder": "🌐 Omalaka mamwe",
+  "default_baseline_summary": "Ngele o tji longifa odata dobase: O-app oyi ta odata dopapala yopeke yopeke; nge tala o-offline nokuwa inayi monika, oyi shuna ko-fayla do-CSV domokufa, nokupeka omufa woomba, nokufula omazina.",
+  "default_loader_summary": "Oshivingo shokutwala odata: Okutalela ofayla do-CSV dopapala, okumona omapangelo, okukongela omazina, nokupula omazina omanyandja omatango (noveta yokutwala nomangu)."
 }

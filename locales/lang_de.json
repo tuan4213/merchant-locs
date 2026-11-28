@@ -15,11 +15,11 @@
     "use_default": "📚 Standard-Hintergrunddaten verwenden",
     "slider_label": "🕰️ Zeitreise (Tage)",
     "reset_time_travel": "🔄 Zeitreise zurücksetzen",
-    "upload_hint": "👆 CSV hochladen, um zu beginnen",
+    "upload_hint": "👆 CSV hochladen, um zu starten",
     "success": "✅ Verarbeitet: {parts}",
     "failed": "❌ Verarbeitung fehlgeschlagen",
     "part_default": "{n} Hintergrunddaten",
-    "part_upload": "{n} hochgeladene Datei(en)",
+    "part_upload": "{n} Dateien hochgeladen",
     "gap_warning": "⚠️ **Lückenwarnung:** **{n}** Slots fehlen.",
     "gap_detail_btn": "🔍 Details",
     "gap_list_title": "**Neueste fehlende Slots:**",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 Statischer TRANS überschrieben",
     "trans_using_static": "✅ Statischer TRANS wird verwendet",
     "trans_scanned_caption": "📥 Gescannt: **{used}** Slots (erforderlich: {req})",
-    "trans_train_test": "📊 Training: {train} | Test: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Inhalt bearbeiten:",
     "err_widget_missing": "⚠️ `widget_template.html` nicht gefunden.",
     "err_lang_files": "⚠️ Fehler bei Sprachdateien:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Slot-Meilenstein",
     "tz_col_vn": "VN-Zeit (UTC+7)",
     "tz_col_target": "UTC{tz_str} Zeit & Verschiebung",
-    "time_machine_guide": "🕰️ Zeitmaschine: Tage vor- oder zurückschieben, um Daten zu inspizieren und Szenarien zu simulieren. Nur Ansicht.",
+    "time_machine_guide": "🕰️ Time Machine (Zeitreise): Verschiebe den Schieberegler in Tagen rückwärts oder vorwärts, um vergangene oder zukünftige Daten/Prognosen anzuzeigen, den Verlauf zu vergleichen und Szenarien zu simulieren. Ändert nur die Ansicht, nicht die Originaldaten.",
     "tz_col_merchant": "Händler",
     "tz_col_rule": "Regelzusammenfassung",
     "tz_m_first": "Erster Händler",
@@ -83,7 +83,9 @@
     "check": "Überprüfen",
     "real_badge": "ECHT",
     "bridge_badge": "BRÜCKE",
-    "missing_data_warn": "⚠️ <b>Originaldaten fehlen!</b> Regel wird vorhergesagt. Keine Daten um "
+    "missing_data_warn": "⚠️ <b>Originaldaten fehlen!</b> Regel wird vorhergesagt. Keine Daten um"
   },
-  "other_languages_placeholder": "🌐 Andere Sprachen"
+  "other_languages_placeholder": "🌐 Andere Sprachen",
+  "default_baseline_summary": "Bei Verwendung der Standard-Basisdaten: Die App ruft den neuesten Standarddatensatz von der Remote-Quelle ab; falls offline oder nicht verfügbar, wechselt sie zu lokalen CSV-Dateien, normalisiert Zeitzonen und entfernt doppelte Zeilen.",
+  "default_loader_summary": "Zusammenfassung des Datenladens: Scannt gültige CSV-Dateien, prüft auf Updates, führt Datensätze zusammen und entfernt Duplikate vor der Prognose (mit Cache für schnelleres Neuladen)."
 }

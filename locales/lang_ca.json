@@ -11,15 +11,15 @@
     "no_default": "ℹ️ No hi ha dades de fons",
     "no_valid": "⚠️ No hi ha línies de dades vàlides",
     "read_error": "⚠️ Error en llegir les dades: `{e}`",
-    "uploader": "Puja CSV",
+    "uploader": "Pujar CSV",
     "use_default": "📚 Utilitza les dades de fons predeterminades",
     "slider_label": "🕰️ Viatge en el temps (dies)",
     "reset_time_travel": "🔄 Restablir el viatge en el temps",
-    "upload_hint": "👆 Puja un CSV per començar",
+    "upload_hint": "👆 Pufeu un CSV per començar",
     "success": "✅ Processat: {parts}",
     "failed": "❌ El processament ha fallat",
     "part_default": "{n} dades de fons",
-    "part_upload": "{n} fitxer/s pujat/s",
+    "part_upload": "{n} arxius pujats",
     "gap_warning": "⚠️ **Avís de dades faltants:** S'han detectat **{n}** intervals faltants.",
     "gap_detail_btn": "🔍 Detalls",
     "gap_list_title": "**Últims intervals faltants:**",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Fita de franja",
     "tz_col_vn": "Hora VN (UTC+7)",
     "tz_col_target": "Hora UTC{tz_str} i Canvi de Dia",
-    "time_machine_guide": "🕰️ Màquina del Temps: Mou els dies enrere o endavant per inspeccionar dades passades/futures.",
+    "time_machine_guide": "🕰️ Time Machine (Viatge en el temps): Mou el control lliscant cap enrere o cap endavant en dies per veure dades/prediccions del passat o del futur, comparar l'historial i simular escenaris. Només canvia la vista, no modifica les dades originals.",
     "tz_col_merchant": "Comerç",
     "tz_col_rule": "Resum de Regles de Predicció",
     "tz_m_first": "Primer Comerç",
@@ -85,5 +85,7 @@
     "bridge_badge": "PONT",
     "missing_data_warn": "⚠️ <b>Falten dades originals!</b> S'està predint el patró. No hi ha dades a"
   },
-  "other_languages_placeholder": "🌐 Altres llengües"
+  "other_languages_placeholder": "🌐 Altres llengües",
+  "default_baseline_summary": "Quan s'utilitzen les dades de referència predeterminades: l'aplicació obté el conjunt de dades estàndard més recent de la font remota; si està fora de línia o no està disponible, torna als fitxers CSV locals, normalitza les zones horàries i elimina les files duplicades.",
+  "default_loader_summary": "Resum de la càrrega de dades: escaneja fitxers CSV vàlids, cerca actualitzacions, fusiona registres i elimina entrades duplicades abans de la predicció (amb memòria cau per a recàrregues més ràpides)."
 }

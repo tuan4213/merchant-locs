@@ -33,8 +33,8 @@
     "gap_stats": "⚠️ **Gap stats:** {n} slots.",
     "gap_detail_btn_settings": "🔍 View missing slots",
     "gap_none": "✅ Complete data.",
-    "time_prev": " (Yesterday)",
-    "time_next": " (Tomorrow)",
+    "time_prev": " (Angowe)",
+    "time_next": " (Areit)",
     "predict_settings_md": "",
     "trans_scan_title": "#### 🔍 TRANS Scan",
     "trans_scan_slots": "Slots",
@@ -52,15 +52,15 @@
     "tz_col_vn": "VN Time (UTC+7)",
     "tz_col_target": "UTC{tz_str} Time & Day Shift",
     "time_machine_guide": "🕰️ Time Machine: Shift days backward or forward on the slider to inspect past or future data/predictions, compare history, and simulate scenarios. View-only; source data is untouched.",
-    "tz_col_merchant": "Merchant",
+    "tz_col_merchant": "Amen eabumwai",
     "tz_col_rule": "Prediction Rule Summary",
-    "tz_m_first": "First Merchant",
-    "tz_m_second": "Merchant 2",
-    "tz_m_third": "Merchant 3",
-    "tz_m_last": "Last Merchant",
-    "tz_day_prev": "Prev day",
-    "tz_day_same": "Same day",
-    "tz_day_next": "Next day",
+    "tz_m_first": "Amen eabumwai maertena",
+    "tz_m_second": "Amen eabumwai 2",
+    "tz_m_third": "Amen eabumwai 3",
+    "tz_m_last": "Amen eabumwai rogoten",
+    "tz_day_prev": "Ran angowe",
+    "tz_day_same": "Ran ne",
+    "tz_day_next": "Ran areit",
     "tz_rule_first": "04:00 VN base: prefers actual data, checks phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; on gaps 16 / 116 / 132 or cycle 1072 uses k*116 + p*16 across k, p to match phase, filling gaps forward if missing.",
     "tz_rule_mid": "Defaults to 119 rhythm (k*119 + jitter); when gap is 16 / 116 / 132 or hits cycle 1072 (14-step pattern), uses k*116 + p*16 across k, p to shift into the matching Phase A (A4 / A3).",
     "tz_rule_last": "Wraps along 119 rhythm (k*119 + jitter); on gaps 16 / 116 / 132 or cycle 1072 (k*116 + p*16 across k, p), favors adjusted phase A2 / C7 and falls back when data is missing."
@@ -83,7 +83,9 @@
     "check": "Check",
     "real_badge": "REAL",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Missing data!</b> No data at "
+    "missing_data_warn": "⚠️ <b>Missing data!</b> No data at"
   },
-  "other_languages_placeholder": "🌐 Damer a ekakon"
+  "other_languages_placeholder": "🌐 Damer a ekakon",
+  "default_baseline_summary": "Ngame iyage data baseline: App e tsimin dataset standard meta ma remote source; ngame offline o unavailabli, e tsi local CSV files, normalizes timezones, me deduplicates rows.",
+  "default_loader_summary": "Data loading summary: E scans valid CSV files, checks updates, merges records, me deduplicates entries kaga prediction (mar caching kaga faster reloads)."
 }

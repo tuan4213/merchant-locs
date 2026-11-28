@@ -83,7 +83,9 @@
     "check": "Periksa",
     "real_badge": "AKTUAL",
     "bridge_badge": "BRIDGE",
-    "missing_data_warn": "⚠️ <b>Data sumber hilang!</b> Prediksi pola. Tidak ada data pada "
+    "missing_data_warn": "⚠️ <b>Data sumber hilang!</b> Prediksi pola. Tidak ada data pada"
   },
-  "other_languages_placeholder": "🌐 Bahasa lain"
+  "other_languages_placeholder": "🌐 Bahasa lain",
+  "default_baseline_summary": "Saat menggunakan data dasar bawaan: Aplikasi mengambil dataset standar terbaru dari sumber jarak jauh; jika luring atau tidak tersedia, aplikasi beralih ke CSV lokal, menormalkan zona waktu, dan menghapus duplikasi baris.",
+  "default_loader_summary": "Ringkasan pemuatan data: Memindai CSV yang valid, memeriksa pembaruan, menggabungkan catatan, dan menghapus entri ganda sebelum prediksi (dengan penembolokan untuk pemuatan ulang yang lebih cepat)."
 }

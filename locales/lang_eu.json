@@ -11,15 +11,15 @@
     "no_default": "ℹ️ Ez dago atzeko planoko daturik",
     "no_valid": "⚠️ Ez dago datu-lerro balizkorik",
     "read_error": "⚠️ Datuak irakurtzean akatsa: `{e}`",
-    "uploader": "Kargatu CSV fitxategia",
+    "uploader": "Igo CSV",
     "use_default": "📚 Erabili atzeko planoko datu lehenetsiak",
     "slider_label": "🕰️ Denboraren bidaia (egunak)",
     "reset_time_travel": "🔄 Berrezarri denboraren bidaia",
-    "upload_hint": "👆 Kargatu CSV bat hasteko",
+    "upload_hint": "👆 Igo CSV hasteko",
     "success": "✅ Prozesatuta: {parts}",
     "failed": "❌ Prozesatzeak huts egin du",
     "part_default": "{n} atzeko planoko datu",
-    "part_upload": "{n} kargatutako fitxategi",
+    "part_upload": "{n} fitxategi igota",
     "gap_warning": "⚠️ **Datu faltaren abisua:** **{n}** tarte falta dira.",
     "gap_detail_btn": "🔍 Xehetasunak",
     "gap_list_title": "**Azken falta diren tarteak:**",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Tarte-mugarria",
     "tz_col_vn": "VN Ordua (UTC+7)",
     "tz_col_target": "UTC{tz_str} Ordua eta Egun Aldaketa",
-    "time_machine_guide": "🕰️ Denboraren Makina: Mugitu egunak graduatzailean atzerantz edo aurrerantz datuak ikuskatzeko, historia konparatzeko eta eszenatokiak simulatzeko. Ikusteko soilik.",
+    "time_machine_guide": "🕰️ Time Machine (Denboran zehar): Mugitu graduatzailea atzera edo aurrera egunetan iraganeko edo etorkizuneko datuak/iragarpenak ikusteko, historia alderatzeko eta eszenatokiak simulatzeko. Ikuspegia bakarrik aldatzen du, ez jatorrizko datuak.",
     "tz_col_merchant": "Merkataria",
     "tz_col_rule": "Iagarpen Arauaren Laburpena",
     "tz_m_first": "Lehen Merkataria",
@@ -83,7 +83,9 @@
     "check": "Egiaztatu",
     "real_badge": "BENETAKOA",
     "bridge_badge": "ZUBIA",
-    "missing_data_warn": "⚠️ <b>Jatorrizko datuak falta dira!</b> Eredua iragartzen. Daturik ez hemen: "
+    "missing_data_warn": "⚠️ <b>Jatorrizko datuak falta dira!</b> Eredua iragartzen. Daturik ez hemen:"
   },
-  "other_languages_placeholder": "🌐 Beste hizkuntza batzuk"
+  "other_languages_placeholder": "🌐 Beste hizkuntza batzuk",
+  "default_baseline_summary": "Lehenetsitako oinarri-datuak erabiltzean: Aplikazioak urruneko iturburutik azken datu-multzo estandarra eskuratzen du; lineaz kanpo badago edo erabilgarri ez badago, tokiko CSV fitxategietara jotzen du, ordu-eremuak normalizatzen ditu eta errenkada bikoiztuak kentzen ditu.",
+  "default_loader_summary": "Datuak kargatzeko laburpena: Baliozko CSV fitxategiak eskaneatzen ditu, eguneraketak egiaztatzen ditu, erregistroak bateratzen ditu eta iragarpenaren aurretik bikoiztuak kentzen ditu (cachearekin azkarrago birkargatzeko)."
 }

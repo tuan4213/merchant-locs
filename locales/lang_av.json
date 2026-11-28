@@ -11,15 +11,15 @@
     "no_default": "ℹ️ ДанлӀараб базовая магӀлумат гьечӀо",
     "no_valid": "⚠️ Къокъаб кагъталъул битӀараб борч гьечӀо",
     "read_error": "⚠️ МагӀлумат щвеялъул қав: `{e}`",
-    "uploader": "CSV тӀаде лъезе",
+    "uploader": "CSV борхизе",
     "use_default": "📚 Базовая базовая магӀлумат хӀалтӀизе бихьизаби",
     "slider_label": "🕰️ Заманалъул сапар (къоязул)",
     "reset_time_travel": "🔄 Заманалъул сапар цӀидаго лъезе",
-    "upload_hint": "👆 Байбихьизе CSV тӀаде лъезе",
+    "upload_hint": "👆 Байбихьизе CSV борхизе",
     "success": "✅ БахӀс гьабуна: {parts}",
     "failed": "❌ БахӀс гьабураб гьечӀо",
     "part_default": "{n} данлӀараб базовая магӀлумат",
-    "part_upload": "{n} файл тӀаде лъун буго",
+    "part_upload": "{n} файл борхун буго",
     "gap_warning": "⚠️ **БетӀербахъи гьечӀо лъазаби:** Камураб **{n}** слот камуна.",
     "gap_detail_btn": "🔍 Рорхьараб магӀлумат",
     "gap_list_title": "**ГӀагарго камурал слотал:**",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 Статикаяб TRANS хисана",
     "trans_using_static": "✅ Статикаяб TRANS хӀалтӀизабулеб буго",
     "trans_scanned_caption": "📥 Сканируна: **{used}** слот (къваригӀараб: {req})",
-    "trans_train_test": "📊 Тренировка: {train} | Тест: {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "Журулеб бакӀ:",
     "err_widget_missing": "⚠️ `widget_template.html` камуна.",
     "err_lang_files": "⚠️ МацӀалъул файразул қав:",
@@ -51,7 +51,7 @@
     "tz_col_slot": "Слот milestone",
     "tz_col_vn": "VN Заман (UTC+7)",
     "tz_col_target": "UTC{tz_str} Заман ва Къо хиси",
-    "time_machine_guide": "🕰️ Заманалъул Машина: Къоял хисизе слайдер тIадеги цадахъ бекьизе тола. ХIасилал ралагьизе гIоло.",
+    "time_machine_guide": "🕰️ Time Machine (Заман сапар): Церехь яги цебехь къоял хиссида цебесеб яги цересеб баянал/прогноз рихьизе, тарих данде кквезе ва сценариял модель гьабизе. Гьумер гуреб хисула, аслияб баян хисуларо.",
     "tz_col_merchant": "Мерчант",
     "tz_col_rule": "Божараб къануналъул хъвалсарал",
     "tz_m_first": "ТIоцебесеб мерчант",
@@ -61,9 +61,9 @@
     "tz_day_prev": "Цебесеб къо",
     "tz_day_same": "Цо къо",
     "tz_day_next": "Хадусеб къо",
-    "tz_rule_first": "04:00 VN base: prefers actual data, checks phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; on gaps 16 / 116 / 132 or cycle 1072 uses k*116 + p*16 across k, p to match phase, filling gaps forward if missing.",
-    "tz_rule_mid": "Defaults to 119 rhythm (k*119 + jitter); when gap is 16 / 116 / 132 or hits cycle 1072 (14-step pattern), uses k*116 + p*16 across k, p to shift into the matching Phase A (A4 / A3).",
-    "tz_rule_last": "Wraps along 119 rhythm (k*119 + jitter); on gaps 16 / 116 / 132 or cycle 1072 (k*116 + p*16 across k, p), favors adjusted phase A2 / C7 and falls back when data is missing."
+    "tz_rule_first": "04:00 VN: аслияб баян цебе, k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter k, p; gap 16 / 116 / 132 яги 1072 батани k*116 + p*16 k, p.",
+    "tz_rule_mid": "119 (k*119 + jitter); gap 16 / 116 / 132 яги 1072 батани k*116 + p*16 k, p фаза A (A4 / A3).",
+    "tz_rule_last": "119 (k*119 + jitter); gap 16 / 116 / 132 яги 1072 (k*116 + p*16 k, p) фаза A2 / C7."
   },
   "widget": {
     "title": "Merchant бакӀ",
@@ -85,5 +85,7 @@
     "bridge_badge": "BRIDGE",
     "missing_data_warn": "⚠️ <b>Цо гьабураб хазина гьечӀо!</b> ХӀисаб гьабулеб буго къанун. Дата гьечӀо"
   },
-  "other_languages_placeholder": "🌐 Цогидал мацӀал"
+  "other_languages_placeholder": "🌐 Цогидал мацӀал",
+  "default_baseline_summary": "Аслияб базовияб баян хӀалтӀизабулаго: Гьумералъ рикӀкӀад бугеб ишараялдаса цӀияб стандартнияб баяназул набор бачула; офлайн яги гьечӀеб мехалда локалиял CSV файлазде буссина, сагӀаталъул зонаби цо рахъалде рачина ва цоцахъе релъарал мухъал нахъ реха.",
+  "default_loader_summary": "Баянал рачун лӀугӀиялъул къокъаб хӀасил: БитӀарал CSV файлал хал гьабула, цӀиял хисаби рихьула, рекордал цолъизарула ва прогнозалда цебе цоцахъе релъарал нахъ реха (цоги нухалъ цӀидасан рачун хехго букӀине кэш буго)."
 }

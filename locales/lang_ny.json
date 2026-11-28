@@ -83,7 +83,9 @@
     "check": "Onani",
     "real_badge": "YENIYENI",
     "bridge_badge": "MLATHA",
-    "missing_data_warn": "⚠️ <b>Zambiri zoyambirira zikusoweka!</b> Kulosa patani. Palibe zambiri pa "
+    "missing_data_warn": "⚠️ <b>Zambiri zoyambirira zikusoweka!</b> Kulosa patani. Palibe zambiri pa"
   },
-  "other_languages_placeholder": "🌐 Zinenero zina"
+  "other_languages_placeholder": "🌐 Zinenero zina",
+  "default_baseline_summary": "Mukamagwiritsa ntchito data ya baseline yosasintha: App imatenga dataset yatsopano yoyenera kuchokera kumalo akutali; ngati ili offline kapena kulibe, imabwerera ku mafayilo a CSV a pafupi, imasinthasintha nthawi, ndipo imachotsa mizere yobwereza.",
+  "default_loader_summary": "Chidule cha kutsegula data: Imawunika mafayilo a CSV ovomerezeka, imayang'ana zosintha, imalumikiza zolemba, ndipo imachotsa zowonjezera zobwereza chisanafike kuneneratu (ndi caching kuti zizitumizanso msanga)."
 }

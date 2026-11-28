@@ -48,7 +48,7 @@
     "err_lang_files": "⚠️ Sioni na mbeti ti tânga:",
     "csv_logic_cols_html": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">A-colonne logic ti CSV:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID tongana ayeke da)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(ngoi ti slot ti lere 6)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(ye ti yâ ni)</span></span></div>",
     "tz_milestone_guide": "Tiemu & kota (UTC{tz_str}): Slider ah nduku tiemu; kota UTC aling o gue na lushi so ah londo wala ah gue na li.",
-    "tz_col_slot": "Slot milestone",
+    "tz_col_slot": "Kota ndo ti slot",
     "tz_col_vn": "Tiemu tî VN (UTC+7)",
     "tz_col_target": "Tiemu tî UTC{tz_str} & Lushi",
     "time_machine_guide": "🕰️ Mashini tî Tiemu: Kpe lushi na gbele wala na peko na slider ti bâ aye so ah passé wala aye tî kekereke. Tî bâ gi.",
@@ -61,9 +61,9 @@
     "tz_day_prev": "Lushi awe",
     "tz_day_same": "Lushi oko",
     "tz_day_next": "Lushi ayeke",
-    "tz_rule_first": "04:00 VN base: prefers actual data, checks phase flow & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter across k, p; on gaps 16 / 116 / 132 or cycle 1072 uses k*116 + p*16 across k, p to match phase, filling gaps forward if missing.",
-    "tz_rule_mid": "Defaults to 119 rhythm (k*119 + jitter); when gap is 16 / 116 / 132 or hits cycle 1072 (14-step pattern), uses k*116 + p*16 across k, p to shift into the matching Phase A (A4 / A3).",
-    "tz_rule_last": "Wraps along 119 rhythm (k*119 + jitter); on gaps 16 / 116 / 132 or cycle 1072 (k*116 + p*16 across k, p), favors adjusted phase A2 / C7 and falls back when data is missing."
+    "tz_rule_first": "04:00 VN base: aye tâ adonné ahon, aba tambela ti phase & k*119 + p*j (j ∈ ±6, ±12) / k*119 + jitter na yâ ti k, p; na ndö ti agap 16 / 116 / 132 wala cycle 1072 asara kua na k*116 + p*16 na yâ ti k, p ti lingbi na phase, asû agap na li ni tongana amanke.",
+    "tz_rule_mid": "Amû kozo rhythm 119 (k*119 + jitter); tongana gap ayeke 16 / 116 / 132 wala asi na cycle 1072 (pattern ti a-étape 14), asara kua na k*116 + p*16 na yâ ti k, p ti gue na yâ ti Phase A (A4 / A3) so alingbi na ni.",
+    "tz_rule_last": "A tambela na rhythm 119 (k*119 + jitter); na ndö ti agap 16 / 116 / 132 wala cycle 1072 (k*116 + p*16 na yâ ti k, p), aye phase A2 / C7 so aleke ni ahon na akiri na peko tongana adonné amanke."
   },
   "widget": {
     "title": "Ndo ti Merchant",
@@ -85,5 +85,7 @@
     "bridge_badge": "BRIDGE",
     "missing_data_warn": "⚠️ <b>Sango ti lândö ayeke pëpë!</b> Bängö kekereke ti ndia. Sango ayeke pëpë na"
   },
-  "other_languages_placeholder": "🌐 Ambeni yango nde"
+  "other_languages_placeholder": "🌐 Ambeni yango nde",
+  "default_baseline_summary": "Na ndoni ti kode ti bätï ti kozo: Program ni akpe gbɛta ti fä ti kete teti fäti tɛnɛ tɛ kozo tɛ ndo ti mbeni ndo; wala yeke na nzo wala yeke pëpe, lo kpe kozo ti fäti tɛnɛ CSV ti ndo, lo ke fäti tɛnɛ ti ngoi, na lo zi fäti tɛnɛ ti kete.",
+  "default_loader_summary": "Mbeni kete tënë ti gue na fäti tɛnɛ: Lo ke fäti tɛnë CSV ti nzo, lo bi lê na tɛnë ti fini, lo kpala mbeni fäti tɛnɛ, na lo zi kete tënë ti kozo ti tene fini fäti tɛnë (na kete gbu teti fäti tɛnë ti pango vuko)."
 }

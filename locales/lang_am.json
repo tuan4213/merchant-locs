@@ -11,15 +11,15 @@
     "no_default": "ℹ️ ምንም መሰረታዊ ውሂብ የለም",
     "no_valid": "⚠️ ምንም ትክክለኛ የውሂብ መስመር የለም",
     "read_error": "⚠️ ውሂብን የማንበብ ስህተት፡ `{e}`",
-    "uploader": "CSV ስቀል",
+    "uploader": "CSV ይስቀሉ",
     "use_default": "📚 ነባሪ መሰረታዊ ውሂብ ይጠቀሙ",
     "slider_label": "🕰️ የጊዜ ጉዞ (ቀናት)",
     "reset_time_travel": "🔄 የጊዜ ጉዞን ዳግም አስጀምር",
-    "upload_hint": "👆 ለመጀመር CSV ስቀል",
+    "upload_hint": "👆 ለመጀመር CSV ይስቀሉ",
     "success": "✅ ተሰናድቷል፡ {parts}",
     "failed": "❌ ማቀናበር አልተሳካም",
     "part_default": "{n} መሰረታዊ ውሂብ",
-    "part_upload": "{n} የተሰቀሉ ፋይሎች",
+    "part_upload": "{n} ፋይሎች ተጭነዋል",
     "gap_warning": "⚠️ **የውሂብ እጥረት ማስጠንቀቂያ:** **{n}** ክፍተቶች ተገኝተዋል።",
     "gap_detail_btn": "🔍 ዝርዝሮች",
     "gap_list_title": "**በቅርብ ጊዜ የጠፉ ክፍተቶች:**",
@@ -42,7 +42,7 @@
     "trans_overridden": "🚀 የማይንቀሳቀስ TRANS ተሻረ",
     "trans_using_static": "✅ የማይንቀሳቀስ TRANS እየተጠቀመ ነው",
     "trans_scanned_caption": "📥 ተቃኝቷል፡ **{used}** ክፍተቶች (የሚያስፈልገው፡ {req})",
-    "trans_train_test": "📊 ስልጠና፡ {train} | ፈተና፡ {test}",
+    "trans_train_test": "📊 Train: {train} | Test: {test}",
     "trans_edit": "ይዘትን አስተካክል:",
     "err_widget_missing": "⚠️ `widget_template.html` አልተገኘም።",
     "err_lang_files": "⚠️ የቋንቋ ፋይል ስህተት፡",
@@ -51,7 +51,7 @@
     "tz_col_slot": "የጊዜ ምዕራፍ",
     "tz_col_vn": "የቪኤን ሰዓት (UTC+7)",
     "tz_col_target": "የUTC{tz_str} ሰዓት እና የቀን ቅየራ",
-    "time_machine_guide": "🕰️ የጊዜ ማሽን፦ ያለፈውን ወይም የወደፊቱን መረጃ ለመመርመር፣ ታሪክ ለማነፃፀር እና ሁኔታዎችን ለመምሰል ቀናትን ወደ ኋላ ወይም ወደፊት ያንሸራትቱ። ለማየት ብቻ፤ ዋናው መረጃ ሳይነካ ይቀራል።",
+    "time_machine_guide": "🕰️ Time Machine (የጊዜ ጉዞ): ያለፈ ወይም የወደፊት መረጃ/ትንበያ ለማየት፣ ታሪክ ለማነጻጸር እና ሁኔታዎችን ለማስመሰል ተንሸራታቹን በቀናት ወደ ኋላ ወይም ወደ ፊት ያንቀሳቅሱ። እይታን ብቻ ይቀይራል፣ ዋናውን መረጃ አይለውጥም።",
     "tz_col_merchant": "ነጋዴ",
     "tz_col_rule": "የትንበያ ህግ ማጠቃለያ",
     "tz_m_first": "የመጀመሪያ ነጋዴ",
@@ -83,7 +83,9 @@
     "check": "አረጋግጥ",
     "real_badge": "ትክክለኛ",
     "bridge_badge": "ድልድይ",
-    "missing_data_warn": "⚠️ <b>የመነሻ ውሂብ ጠፍቷል!</b> ህጎችን በመተንበይ ላይ። በዚህ ቦታ ውሂብ የለም "
+    "missing_data_warn": "⚠️ <b>የመነሻ ውሂብ ጠፍቷል!</b> ህጎችን በመተንበይ ላይ። በዚህ ቦታ ውሂብ የለም"
   },
-  "other_languages_placeholder": "🌐 ሌሎች ቋንቋዎች"
+  "other_languages_placeholder": "🌐 ሌሎች ቋንቋዎች",
+  "default_baseline_summary": "ነባር የመሠረት መረጃ ሲጠቀሙ፡ መተግበሪያው የቅርብ ጊዜ መደበኛ የመረጃ ስብስብ ከሩቅ ምንጭ ያመጣል፤ ከመስመር ውጭ ከሆነ ወይም ካልተገኘ ወደ አካባቢያዊ CSV ፋይሎች ይመለሳል፣ የሰዓት ሰቆችን ያስተካክላል እና የተደጋገሙ ረድፎችን ያስወግዳል።",
+  "default_loader_summary": "የመረጃ መጫን ማጠቃለያ፡ ትክክለኛ CSV ፋይሎችን ይቃኛል፣ ዝማኔዎችን ያረጋግጣል፣ መዝገቦችን ያዋህዳል እና ከትንበያ በፊት የተደጋገሙትን ያስወግዳል (ፈጣን እንደገና ለመጫን መሸጎጫ አለው)።"
 }
