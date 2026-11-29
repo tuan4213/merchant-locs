@@ -830,13 +830,6 @@ with st.expander(T("predict_settings_title", default="⚙️ Predict Settings"),
 
     col_tz, col_tz_btn = st.columns([3, 1])
     with col_tz:
-        utc_offset = st.slider(
-            T("utc_offset_label", default="🌍 UTC Offset"),
-            min_value=-12.0,
-            max_value=14.0,
-            step=0.5,
-            key="utc_offset",
-        )
         st.button(T("utc_reset_btn", default="🔄 Reset"), on_click=reset_utc)
         _render_tz_milestone_table(utc_offset)
     with col_tz_btn:
@@ -875,42 +868,11 @@ with st.expander(T("predict_settings_title", default="⚙️ Predict Settings"),
         st.markdown(settings_text)
 
     st.markdown("---")
-    offset_days = st.slider(
-        T("slider_label", default="🕰️ Time travel (days)"),
-        min_value=-7,
-        max_value=30,
-        step=1,
-        key="time_travel_slider",
-    )
     _render_time_machine_guide()
     st.button(T("reset_time_travel", default="🔄 Reset Time Travel"), on_click=reset_time_travel)
 
     st.markdown("---")
-    uploaded = st.file_uploader(T("uploader", default="Upload CSV"), type=["csv"], accept_multiple_files=True)
-
-    if uploaded:
-        try:
-            import io as _io, csv as _csv
-            _sample_ts = []
-            for _row in list(_csv.DictReader(_io.StringIO(uploaded[0].getvalue().decode('utf-8-sig', errors='replace'))))[:50]:
-                _t = _row.get('Timestamp') or _row.get('timestamp') or ''
-                if _t: _sample_ts.append(_t)
-            _tz_formats = predictor._check_mixed_timezones(_sample_ts)
-            if len(_tz_formats) > 1:
-                st.warning(f"⚠️ **Cảnh báo:** File CSV chứa nhiều định dạng timezone: `{_tz_formats}`. App sẽ tự động convert.")
-            elif _tz_formats and "Naive" not in _tz_formats:
-                st.info(f"ℹ️ **Timezone:** File CSV đã có sẵn timezone `{_tz_formats[0]}`. App đã tự động convert về UTC+7.")
-            else:
-                st.info(f"ℹ️ **Timezone:** File CSV không có timezone. App giả định file đang ở **UTC+{st.session_state.utc_offset}** và tự động convert về UTC+7.")
-        except Exception:
-            pass
-
-    use_default = st.checkbox(T("use_default", default="📚 Use default baseline"), value=True)
-    st.markdown(
-        T(
-            'csv_logic_cols_html',
-            default="<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">Cột logic CSV:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID nếu có — không dùng tính chu kỳ/slot)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(mốc thời gian quy đổi slot 6h)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(nội dung pattern/vật phẩm)</span></span></div>"
-        ),
+,
         unsafe_allow_html=True,
     )
     def _t_summary(key: str, vi_fallback: str, en_fallback: str) -> str:
@@ -952,83 +914,47 @@ with st.expander(T("predict_settings_title", default="⚙️ Predict Settings"),
 # === PRED_SETTINGS_WITH_TZ_END ===
 
 with st.sidebar:
-    st.markdown(T("sidebar_config", default="### ⚙️ Config"))
-    if st.button(T("sidebar_reload", default="🔄 Reload config files"), use_container_width=True, key="btn_reload_sidebar"):
-        _apply_sync_update()
-    st.caption(T("sidebar_hint", default="Sửa config files → bấm Reload"))
-
-    _local_head = _get_local_runtime_commit()
-    _chk_time = datetime.now().strftime("%H:%M:%S")
-    _current_sha = _get_main_sha()
-    _w_store_now = _get_sync_watch_store() or {}
-    _w_active = _w_store_now.get("active_sig")
-    _w_pending = _w_store_now.get("pending_sig")
-    _w_active_short = _w_active[-12:] if isinstance(_w_active, str) and _w_active else "init"
-    st.caption(f"🧬 Local HEAD: `{_local_head}` · 🕒 `{_chk_time}`")
-    if _current_sha:
-        st.caption(f"🟢 GitHub (`{_DATA_BRANCH}`): `{_current_sha[:7]}` · Active: `{_w_active_short}`")
-    else:
-        st.caption(f"🔴 GitHub: Offline · Active: `{_w_active_short}`")
-    if _w_pending and _w_pending != _w_active:
-        _p_parts = ", ".join(_w_store_now.get("changed_parts") or [])
-        st.warning(f"⚡ Có thay đổi ở: `{_p_parts or '3 files'}`")
+    uploaded = st.file_uploader(T("uploader", default="Upload CSV"), type=["csv"], accept_multiple_files=True)
     
-    trans_lookback_input = predictor.TRANS_ADAPTIVE_LOOKBACK
-    if SHOW_ADVANCED_UI:
-        st.markdown(T("trans_scan_title", default="#### 🔍 Quét TRANS"))
-        trans_lookback_input = st.number_input(
-            T("trans_scan_slots", default="Số slot quét ngược"), min_value=40, max_value=5000,
-            value=predictor.TRANS_ADAPTIVE_LOOKBACK, step=10, key="trans_lookback_input"
+        if uploaded:
+            try:
+                import io as _io, csv as _csv
+                _sample_ts = []
+                for _row in list(_csv.DictReader(_io.StringIO(uploaded[0].getvalue().decode('utf-8-sig', errors='replace'))))[:50]:
+                    _t = _row.get('Timestamp') or _row.get('timestamp') or ''
+                    if _t: _sample_ts.append(_t)
+                _tz_formats = predictor._check_mixed_timezones(_sample_ts)
+                if len(_tz_formats) > 1:
+                    st.warning(f"⚠️ **Cảnh báo:** File CSV chứa nhiều định dạng timezone: `{_tz_formats}`. App sẽ tự động convert.")
+                elif _tz_formats and "Naive" not in _tz_formats:
+                    st.info(f"ℹ️ **Timezone:** File CSV đã có sẵn timezone `{_tz_formats[0]}`. App đã tự động convert về UTC+7.")
+                else:
+                    st.info(f"ℹ️ **Timezone:** File CSV không có timezone. App giả định file đang ở **UTC+{st.session_state.utc_offset}** và tự động convert về UTC+7.")
+            except Exception:
+                pass
+    
+        use_default = st.checkbox(T("use_default", default="📚 Use default baseline"), value=True)
+        st.markdown(
+            T(
+                'csv_logic_cols_html',
+                default="<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:#a8b0c4;margin:4px 0 8px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;\"><span style=\"white-space:nowrap;\">📄 <b style=\"color:#e2e6f0;\">Cột logic CSV:</b></span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#ffd166;background:rgba(255,209,102,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">ID</code><span style=\"color:#c8ccd8;\">(Snowflake ID nếu có — không dùng tính chu kỳ/slot)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#7ab7ff;background:rgba(122,183,255,.16);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Timestamp</code><span style=\"color:#c8ccd8;\">(mốc thời gian quy đổi slot 6h)</span></span> <span style=\"color:#6c7288;margin:0 2px;\">·</span> <span style=\"display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;\"><code style=\"color:#90ee90;background:rgba(144,238,144,.15);padding:1px 6px;border-radius:4px;font-weight:600;white-space:nowrap;\">Content</code><span style=\"color:#c8ccd8;\">(nội dung pattern/vật phẩm)</span></span></div>"
+            )
+    offset_days = st.slider(
+            T("slider_label", default="🕰️ Time travel (days)"),
+            min_value=-7,
+            max_value=30,
+            step=1,
+            key="time_travel_slider",
         )
-        st.markdown("---")
-        trans_text_ss = st.session_state.get('trans_text', '')
-        if trans_text_ss:
-            with st.expander("📊 TRANS động", expanded=False):
-                stats = st.session_state.get('trans_stats', {})
-                _s_acc = stats.get('static_acc', 0); _a_acc = stats.get('adaptive_acc', 0); _delta = _a_acc - _s_acc
-                _d_icon = '🟢' if _delta > 0 else ('⚪' if _delta == 0 else '🔴')
-                st.caption(f'Static: **{_s_acc:.1f}%** | Adaptive: **{_a_acc:.1f}%** | Delta: {_d_icon} {_delta:+.1f}%')
-                _curr = bool(st.session_state.get("user_adaptive_enabled", False))
-                _tog = st.toggle('🚀 Bật Adaptive Offset (override TRANS)', value=_curr, key='adaptive_offset_toggle')
-                if _tog != _curr:
-                    st.session_state["user_adaptive_enabled"] = bool(_tog)
-                    st.success(T("adaptive_toggled", default="✅ Đã {status} adaptive offset", status="BẬT" if _tog else "TẮT"))
-                    st.rerun()
-                if stats.get('was_overridden', False): st.success(T('trans_overridden', default='🚀 Đã ghi đè TRANS tĩnh'))
-                else: st.info(T('trans_using_static', default='✅ Đang dùng TRANS tĩnh'))
-                st.caption(T('trans_scanned_caption', default="📥 Đã quét: **{used}** slot (yêu cầu: {req})", used=stats.get('lookback_used', 0), req=stats.get('lookback_requested', 0)))
-                st.caption(T('trans_train_test', default="📊 Train: {train} | Test: {test}", train=stats.get('train_size', 0), test=stats.get('test_size', 0)))
-                edited = st.text_area(T('trans_edit', default='Sửa nội dung:'), value=trans_text_ss, height=200, key='trans_editor_v5')
-                st.markdown("**🎯 Auto-detected Offsets:**")
-                _current_offsets = predictor.ADAPTIVE_CANDIDATE_OFFSETS
-                if _current_offsets: st.code(", ".join(map(str, _current_offsets)), language="text")
-                else: st.caption("Chưa có (bấm nút bên dưới để quét)")
-                if st.button("🔍 Chạy thử (Verify Offsets mới)", key="btn_verify_offsets", use_container_width=True):
-                    with st.spinner("Đang quét và tính toán..."):
-                        _old_offsets = list(predictor.ADAPTIVE_CANDIDATE_OFFSETS) if predictor.ADAPTIVE_CANDIDATE_OFFSETS else []
-                        _new_offsets, _old_acc, _new_acc = predictor._auto_detect_offsets()
-                        st.session_state['offset_verify_result'] = {'old_offsets': _old_offsets, 'new_offsets': _new_offsets, 'old_acc': _old_acc, 'new_acc': _new_acc}
-                    st.rerun()
-                if 'offset_verify_result' in st.session_state:
-                    res = st.session_state['offset_verify_result']
-                    st.markdown("**📊 Kết quả kiểm tra:**")
-                    st.write(f"- Bộ cũ: `Accuracy {res['old_acc']:.1f}%`")
-                    st.write(f"- Bộ mới: `Accuracy {res['new_acc']:.1f}%`")
-                    if res['new_acc'] >= res['old_acc']:
-                        st.success(f"✅ Bộ mới tốt hơn/ngang bằng (+{res['new_acc']-res['old_acc']:.1f}%)")
-                        if st.button("🚀 Áp dụng Bộ Mới", type="primary", key="btn_apply_new", use_container_width=True):
-                            st.session_state["user_candidate_offsets"] = tuple(res['new_offsets'] or [])
-                            del st.session_state['offset_verify_result']
-                            st.success("Đã áp dụng Offsets mới cho phiên của bạn!"); st.rerun()
-                    else:
-                        st.error(f"❌ Bộ mới KÉM HƠN ({res['new_acc']-res['old_acc']:.1f}%)")
-                        if st.button("⚠️ Vẫn áp dụng (Không khuyến khích)", key="btn_apply_force", use_container_width=True):
-                            st.session_state["user_candidate_offsets"] = tuple(res['new_offsets'] or [])
-                            del st.session_state['offset_verify_result']
-                            st.warning("Đã áp dụng Offsets mới cho phiên của bạn (dù kém hơn)."); st.rerun()
-                    if st.button("🗑️ Bỏ qua / Hủy kết quả", key="btn_discard_verify", use_container_width=True):
-                        del st.session_state['offset_verify_result']; st.rerun()
-
+    utc_offset = st.slider(
+                T("utc_offset_label", default="🌍 UTC Offset"),
+                min_value=-12.0,
+                max_value=14.0,
+                step=0.5,
+                key="utc_offset",
+            )
+    if False:
+        pass
 _cur_watch_sig, _has_watch_change, _watch_parts = _evaluate_watch_changes()
 if _has_watch_change:
     _w_store = _get_sync_watch_store()
