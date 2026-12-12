@@ -39,3 +39,7 @@ jobs:
         run: |
           echo "data.csv size: $(stat -c%s data.csv) bytes"
           head -n 2 data.csv
+              
+      - name: Wake up Streamlit app
+        if: always()
+        run: curl -s -o /dev/null -w "HTTP %{http_code}\n" https://merchant-locs.streamlit.app/
